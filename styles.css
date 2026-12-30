@@ -228,8 +228,8 @@ a {
 }
 
 .dev-avatar {
-  width: 56px;
-  height: 56px;
+  width: 76px;
+  height: 76px;
   border-radius: 12px;
   overflow: hidden;
   display: grid;
@@ -247,6 +247,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
 }
 
 .dev-status {
@@ -660,10 +661,12 @@ a {
   background: #0b1022;
 }
 
-.kingdom-banner img {
+.kingdom-banner img,
+.kingdom-banner video {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 4 / 1;
   object-fit: cover;
   object-position: center;
 }
@@ -889,7 +892,9 @@ a {
   background: #0b0f1e;
 }
 
-.shot-frame img {
+.shot-frame img,
+.shot-frame video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -919,6 +924,7 @@ a {
 .tag-factorio { color: var(--amber); }
 .tag-celeste { color: var(--ice); }
 .tag-tlou { color: var(--green); }
+.tag-aliens { color: var(--ice); }
 
 /* ============================================================================
    ATO 3 — MÚSICA & BANDA INDIE
@@ -1487,6 +1493,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 70% 65%;
   transition: transform 0.35s ease;
 }
 
@@ -1643,10 +1650,23 @@ a {
   background: #0a0c10;
 }
 
-.lightbox-photo-wrap img {
+.lightbox-photo-wrap img,
+.lightbox-photo-wrap video {
+  display: block;
   width: 100%;
   height: 100%;
+}
+
+.lightbox-photo-wrap img {
   object-fit: cover;
+}
+
+.lightbox-photo-wrap video {
+  object-fit: contain;
+}
+
+.lightbox-photo-wrap [hidden] {
+  display: none;
 }
 
 .lightbox-meta {
@@ -1687,8 +1707,9 @@ a {
     align-items: stretch;
   }
 
-  .kingdom-banner img {
-    aspect-ratio: 21 / 8;
+  .kingdom-banner img,
+  .kingdom-banner video {
+    aspect-ratio: 4 / 1;
   }
 
   .alter-ego-body {
@@ -1991,6 +2012,39 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.2);
   font-size: 0.58rem;
   color: #c5cee3;
+}
+
+.vhs-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 4px 0 2px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #08070f;
+}
+
+.vhs-media video,
+.vhs-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.vhs-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.12) 0px,
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
 }
 
 .vhs-tape-title {

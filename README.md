@@ -15,7 +15,7 @@ Um site pessoal para bio do Instagram organizado como uma narrativa em **4 atos 
 - **Lado inicial do Ato 3**: começa em `Indie BR` (`data-indie-theme="br"` na `<section id="ato-musica">` e `setSide("br")` no `app.js`).
 - **Foto real no Ato 1**: substitua a `<div class="dev-avatar">KK</div>` por `<img src="./assets/images/sua-foto.jpg" alt="Kennedy K">`.
 - **Trecho de áudio no vinil (opcional)**: coloque um MP3 curto em `assets/audio/preview.mp3` e preencha `data-audio-src="./assets/audio/preview.mp3"` no `#music-card`.
-- **Imagens atuais**: artes hi-bit, AVIF e GIFs em `assets/images/` (`kingdom-banner.gif`, `avatar-pixel.jpg`, `vinyl-cover.jpg`, `pixel-kingdom.jpg`, `roboport.gif`, `games-the-last-of-us-part-2-ellie.avif`, `pixel-music.jpg`; `kingdom-banner.jpg`, `pixel-factorio.jpg` e `pixel-celeste.jpg` mantidos como backup).
+- **Imagens atuais**: artes hi-bit, AVIF, GIF e vídeos em `assets/images/` (`oni-banner.mp4`, `oni-banner-poster.avif`, `vinyl-cover.jpg`, `aliens-dark-descent-gameplay.mp4`, `roboport.gif`, `games-the-last-of-us-part-2-ellie.avif`, `nevehad.jpeg`, `kennedy.jpg`, `anime-aot.mp4`, `anime-code-geass.mp4`, `anime-steins-gate.mp4`, `anime-death-note.mp4`; `aliens-dark-descent.mp4`, `pixel-music.jpg`, `pixel-kingdom.jpg`, `kingdom-banner.mp4`, `kingdom-banner-poster.avif`, `kingdom-banner.gif`, `kingdom-banner.jpg`, `pixel-factorio.jpg`, `avatar-pixel.jpg` e `pixel-celeste.jpg` mantidos como backup).
 
 ## Hospedagem
 

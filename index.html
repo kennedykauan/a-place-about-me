@@ -55,9 +55,9 @@
           <!-- Apresentação clean -->
           <div class="dev-card dev-intro">
             <div class="dev-header-row">
-              <!-- Para usar foto real, substitua o monograma abaixo por:
-                   <img src="./assets/images/sua-foto.jpg" alt="Kennedy K"> -->
-              <div class="dev-avatar" aria-hidden="true">KK</div>
+              <div class="dev-avatar">
+                <img src="./assets/images/kennedy.jpeg" alt="Kennedy K">
+              </div>
             </div>
 
             <h1 id="dev-heading" class="dev-name">Kennedy K</h1>
@@ -195,14 +195,22 @@
 
         <!-- Banner Panorâmico Kingdom -->
         <figure class="kingdom-banner pixel-panel">
-          <img
-            src="./assets/images/kingdom-banner.gif"
-            alt="GIF animado pixel art de Kingdom Two Crowns"
+          <video
+            class="kingdom-banner-media"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            poster="./assets/images/oni-banner-poster.avif"
+            aria-label="Animação em alta definição de Oxygen Not Included"
           >
+            <source src="./assets/images/oni-banner.mp4" type="video/mp4">
+          </video>
           <figcaption class="banner-hud-tag">
-            <span>DAY 01 // TWILIGHT</span>
+            <span>CYCLE 01 // COLONY ONLINE</span>
             <span class="banner-dot" aria-hidden="true">•</span>
-            <span>KINGDOM VIBES</span>
+            <span>OXYGEN NOT INCLUDED</span>
           </figcaption>
         </figure>
 
@@ -216,15 +224,15 @@
           <div class="alter-ego-body">
             <div class="avatar-frame">
               <img
-                src="./assets/images/avatar-pixel.jpg"
-                alt="Retrato pixel art hi-bit de dev com coroa dourada, fones de ouvido e notebook junto a fogueira"
+                src="./assets/images/Kennedypt2.png"
+                alt="Foto Kennedy K"
               >
             </div>
 
             <div class="alter-ego-text">
               <p class="alter-ego-title">O que que o KK joga?</p>
               <p class="alter-ego-desc">
-                Adoro jogos competitivos, automação e histórias cativantes.
+                Adoro jogos competitivos, automação/gerenciamento e histórias cativantes.
               </p>
               <ul class="pixel-tags" aria-label="Jogos e gêneros favoritos">
                 <li>Competitivo</li>
@@ -286,18 +294,28 @@
         <!-- Galeria hi-bit (3 artes gamer) -->
         <div class="pixel-panel">
           <div class="panel-bar">
-            <h3 class="panel-title">GALLERY // UNIVERSOS FAVORITOS</h3>
+            <h3 class="panel-title">FAV</h3>
             <span class="panel-badge">TOQUE PARA AMPLIAR</span>
           </div>
 
           <div class="games-gallery-grid">
-            <button type="button" class="gallery-tile pixel-shot" aria-label="Ampliar arte: Kingdom">
+            <button type="button" class="gallery-tile pixel-shot" aria-label="Ampliar cena: Aliens: Dark Descent">
               <span class="shot-frame">
-                <img src="./assets/images/pixel-kingdom.jpg" alt="Cena pixel art hi-bit inspirada em Kingdom com ruínas musgosas, fogueira acesa, coroa dourada e reflexo na água" loading="lazy">
+                <video
+                  class="shot-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="auto"
+                  aria-label="Gameplay oficial de Aliens: Dark Descent"
+                >
+                  <source src="./assets/images/aliens-dark-descent-gameplay.mp4" type="video/mp4">
+                </video>
               </span>
               <span class="shot-meta">
-                <span class="gallery-tile-caption">Noite no acampamento</span>
-                <span class="gallery-tile-date tag-kingdom">KINGDOM</span>
+                <span class="gallery-tile-caption">Esquadrão tático</span>
+                <span class="gallery-tile-date tag-aliens">ALIENS: DARK DESCENT</span>
               </span>
             </button>
 
@@ -306,7 +324,7 @@
                 <img src="./assets/images/roboport.gif" alt="GIF animado de um Roboport do Factorio recarregando robôs logísticos" loading="lazy">
               </span>
               <span class="shot-meta">
-                <span class="gallery-tile-caption">Automação sem fim</span>
+                <span class="gallery-tile-caption">Automação</span>
                 <span class="gallery-tile-date tag-factorio">FACTORIO</span>
               </span>
             </button>
@@ -541,17 +559,17 @@
 
         </div>
 
-        <!-- Card de Estúdio / Música & Código (abre no lightbox junto com as artes do Ato 2) -->
+        <!-- Card de Banda dos Amigos / Show ao vivo (abre no lightbox junto com as artes do Ato 2) -->
         <div class="indie-panel studio-feature">
-          <button type="button" class="gallery-tile studio-tile" aria-label="Ampliar arte: Acordes e madrugadas">
+          <button type="button" class="gallery-tile studio-tile" aria-label="Ampliar foto: Banda Nevehad ao vivo">
             <span class="studio-photo-wrap">
-              <img src="./assets/images/pixel-music.jpg" alt="Quarto noturno aconchegante com luminária âmbar, monitor de código, guitarra e amplificador" loading="lazy">
+              <img src="./assets/images/nevehad.jpeg" alt="Banda Nevehad tocando ao vivo no palco" loading="lazy">
             </span>
             <span class="studio-caption-wrap">
-              <span class="studio-kicker">ENCARTE · ESTÚDIO</span>
-              <span class="gallery-tile-caption studio-caption">Acordes &amp; madrugadas</span>
-              <span class="studio-desc">O lugar onde código, fones de ouvido e guitarra dividem a mesma mesa. Toque para ampliar.</span>
-              <span class="gallery-tile-date studio-tag">MÚSICA</span>
+              <span class="studio-kicker">AO VIVO · BANDA DOS AMIGOS</span>
+              <span class="gallery-tile-caption studio-caption">Nevehad</span>
+              <span class="studio-desc">A banda dos meus amigos no palco — som ao vivo, guitarras altas e energia de show indie. Toque para ampliar.</span>
+              <span class="gallery-tile-date studio-tag">BANDA INDIE</span>
             </span>
           </button>
         </div>
@@ -586,7 +604,7 @@
             <p class="vhs-kicker">04 · FITA VHS · CATÁLOGO</p>
             <h2 id="vhs-heading" class="vhs-title">O que eu assisto</h2>
             <p class="vhs-lead">
-              Exemplos iniciais de animes, séries e filmes — é só trocar direto no HTML pelos seus favoritos.
+              Animes, séries e filmes que marcaram minhas madrugadas — sintonize o canal.
             </p>
           </div>
 
@@ -604,9 +622,14 @@
               <span class="vhs-tape-num">FITA #01</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
-            <h3 class="vhs-tape-title">Neon Genesis Evangelion</h3>
-            <p class="vhs-tape-meta">1995 · Mecha / Psicológico</p>
-            <p class="vhs-tape-note">Clássico nostálgico que fica na cabeça muito tempo depois dos créditos.</p>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Attack on Titan">
+                <source src="./assets/images/anime-aot.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="vhs-tape-title">Attack on Titan</h3>
+            <p class="vhs-tape-meta">2013 · Ação / Dark Fantasy</p>
+            <p class="vhs-tape-note">Muralhas, suspense insano e uma das trilhas mais épicas dos animes.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="amber">
@@ -614,15 +637,25 @@
               <span class="vhs-tape-num">FITA #02</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
-            <h3 class="vhs-tape-title">Cowboy Bebop</h3>
-            <p class="vhs-tape-meta">1998 · Sci-Fi / Noir</p>
-            <p class="vhs-tape-note">Jazz, espaço e estética impecável de madrugada.</p>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Code Geass">
+                <source src="./assets/images/anime-code-geass.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="vhs-tape-title">Code Geass</h3>
+            <p class="vhs-tape-meta">2006 · Mecha / Estratégia</p>
+            <p class="vhs-tape-note">Xadrez político, reviravoltas absurdas e um dos melhores finais já feitos.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="green">
             <div class="vhs-tape-top">
               <span class="vhs-tape-num">FITA #03</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
+            </div>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Steins;Gate">
+                <source src="./assets/images/anime-steins-gate.mp4" type="video/mp4">
+              </video>
             </div>
             <h3 class="vhs-tape-title">Steins;Gate</h3>
             <p class="vhs-tape-meta">2011 · Sci-Fi / Suspense</p>
@@ -634,9 +667,14 @@
               <span class="vhs-tape-num">FITA #04</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
-            <h3 class="vhs-tape-title">Vinland Saga</h3>
-            <p class="vhs-tape-meta">2019 · Drama / Histórico</p>
-            <p class="vhs-tape-note">Um dos melhores arcos de personagem dos últimos anos.</p>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Death Note">
+                <source src="./assets/images/anime-death-note.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="vhs-tape-title">Death Note</h3>
+            <p class="vhs-tape-meta">2006 · Suspense / Psicológico</p>
+            <p class="vhs-tape-note">Duelo mental eletrizante do primeiro ao último episódio.</p>
           </article>
         </div>
 
@@ -657,8 +695,8 @@
               <span class="vhs-tape-num">FITA #02</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
-            <h3 class="vhs-tape-title">The Last of Us</h3>
-            <p class="vhs-tape-meta">2023 · Drama / Sobrevivência</p>
+            <h3 class="vhs-tape-title">Breaking Bad</h3>
+            <p class="vhs-tape-meta">2008 · Drama / Sobrevivência</p>
             <p class="vhs-tape-note">Adaptação que honra o peso emocional dos jogos.</p>
           </article>
 
@@ -752,6 +790,7 @@
         <figure class="lightbox-card">
           <div class="lightbox-photo-wrap">
             <img id="lightbox-img" src="" alt="">
+            <video id="lightbox-video" autoplay loop muted playsinline hidden></video>
           </div>
           <figcaption class="lightbox-meta">
             <span id="lightbox-caption" class="lightbox-caption"></span>

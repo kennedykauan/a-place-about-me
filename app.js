@@ -255,18 +255,38 @@
     const prevBtn = document.getElementById("lightbox-prev");
     const nextBtn = document.getElementById("lightbox-next");
     const lbImg = document.getElementById("lightbox-img");
+    const lbVideo = document.getElementById("lightbox-video");
     const lbCaption = document.getElementById("lightbox-caption");
     const lbDate = document.getElementById("lightbox-date");
     const lbCounter = document.getElementById("lightbox-counter");
 
     if (!lightbox || !lbImg) return;
 
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const tileButtons = Array.from(document.querySelectorAll(".gallery-tile"));
     const photos = tileButtons.map((btn) => {
+      const video = btn.querySelector("video");
+      const source = video ? video.querySelector("source") : null;
       const img = btn.querySelector("img");
       const captionEl = btn.querySelector(".gallery-tile-caption");
       const dateEl = btn.querySelector(".gallery-tile-date");
+      if (video) {
+        if (reducedMotion) {
+          video.removeAttribute("autoplay");
+          video.pause();
+        }
+        return {
+          type: "video",
+          src: (source && source.getAttribute("src")) || video.getAttribute("src") || "",
+          alt: video.getAttribute("aria-label") || "",
+          caption: captionEl ? captionEl.textContent.trim() : "",
+          date: dateEl ? dateEl.textContent.trim() : ""
+        };
+      }
       return {
+        type: "image",
         src: img ? img.getAttribute("src") || "" : "",
         alt: img ? img.getAttribute("alt") || "" : "",
         caption: captionEl ? captionEl.textContent.trim() : "",
@@ -283,8 +303,30 @@
     function updateLightboxSlide() {
       const item = photos[currentIndex];
       if (!item) return;
-      lbImg.src = item.src;
-      lbImg.alt = item.alt || item.caption || "";
+
+      if (item.type === "video" && lbVideo) {
+        lbImg.hidden = true;
+        lbImg.src = "";
+        lbVideo.hidden = false;
+        if (lbVideo.getAttribute("src") !== item.src) {
+          lbVideo.src = item.src;
+        }
+        lbVideo.setAttribute("aria-label", item.alt || item.caption || "");
+        if (!reducedMotion) {
+          const p = lbVideo.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+      } else {
+        if (lbVideo) {
+          lbVideo.pause();
+          lbVideo.hidden = true;
+          lbVideo.removeAttribute("src");
+        }
+        lbImg.hidden = false;
+        lbImg.src = item.src;
+        lbImg.alt = item.alt || item.caption || "";
+      }
+
       if (lbCaption) lbCaption.textContent = item.caption;
       if (lbDate) lbDate.textContent = item.date;
       if (lbCounter) lbCounter.textContent = currentIndex + 1 + " / " + photos.length;
@@ -302,6 +344,9 @@
     function closeLightbox() {
       if (lightbox.hidden) return;
       lightbox.hidden = true;
+      if (lbVideo) {
+        lbVideo.pause();
+      }
       document.body.classList.remove("lightbox-open");
       if (lastFocused && typeof lastFocused.focus === "function") {
         lastFocused.focus();
@@ -628,7 +673,14 @@
     const panels = Array.from(document.querySelectorAll("[data-vhs-panel]"));
     const channelEl = document.getElementById("vhs-channel");
     const timecodeEl = document.getElementById("vhs-timecode");
+    const clips = section ? Array.from(section.querySelectorAll("video.vhs-clip")) : [];
     if (!section) return;
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let currentCat = "animes";
+    let isSectionVisible = false;
 
     const CHANNEL_LABELS = {
       animes: "CH-01 ANIMES",
@@ -636,7 +688,22 @@
       filmes: "CH-03 FILMES"
     };
 
+    function syncClips() {
+      clips.forEach((vid) => {
+        const panel = vid.closest("[data-vhs-panel]");
+        const panelActive = panel && panel.dataset.vhsPanel === currentCat;
+        if (reducedMotion || !isSectionVisible || !panelActive) {
+          if (reducedMotion) vid.removeAttribute("autoplay");
+          vid.pause();
+        } else {
+          const p = vid.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+      });
+    }
+
     function setCategory(cat) {
+      currentCat = cat;
       buttons.forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.dataset.setVhs === cat));
       });
@@ -646,6 +713,7 @@
       if (channelEl && CHANNEL_LABELS[cat]) {
         channelEl.textContent = CHANNEL_LABELS[cat];
       }
+      syncClips();
     }
 
     buttons.forEach((btn) => {
@@ -654,14 +722,11 @@
 
     setCategory("animes");
 
-    const reducedMotion =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!timecodeEl || reducedMotion) return;
-
     let totalSeconds = 42 * 60 + 18;
     let timerId = null;
 
     function renderTimecode() {
+      if (!timecodeEl) return;
       const hrs = Math.floor(totalSeconds / 3600);
       const mins = Math.floor((totalSeconds % 3600) / 60);
       const secs = totalSeconds % 60;
@@ -674,7 +739,7 @@
     }
 
     function startTimer() {
-      if (timerId !== null) return;
+      if (reducedMotion || !timecodeEl || timerId !== null) return;
       timerId = window.setInterval(() => {
         totalSeconds += 1;
         renderTimecode();
@@ -688,25 +753,47 @@
       }
     }
 
-    renderTimecode();
+    if (timecodeEl && !reducedMotion) renderTimecode();
 
     if (typeof IntersectionObserver === "function") {
       const io = new IntersectionObserver(
         (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) startTimer();
+          isSectionVisible = entries.some((entry) => entry.isIntersecting);
+          if (isSectionVisible) startTimer();
           else stopTimer();
+          syncClips();
         },
         { threshold: 0.05 }
       );
       io.observe(section);
     } else {
+      isSectionVisible = true;
       startTimer();
+      syncClips();
+    }
+  }
+
+  function setupKingdomBannerVideo() {
+    const video = document.querySelector(".kingdom-banner-media");
+    if (!video || video.tagName !== "VIDEO") return;
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    } else {
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
     }
   }
 
   function init() {
     setupChapterNav();
     setupDevCodeBackground();
+    setupKingdomBannerVideo();
     setupCelesteBerry();
     setupFactorioBelt();
     setupMusicSideSwitcher();
