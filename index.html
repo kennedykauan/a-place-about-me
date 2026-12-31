@@ -248,7 +248,7 @@
         <button type="button" id="factorio-belt" class="factorio-belt pixel-panel" aria-pressed="false" aria-label="Pausar ou retomar esteira de jogos jogados e zerados">
           <div class="belt-meta">
             <span class="belt-title">ESTEIRAZUDA DE JOGOS // JOGADOS/ZERADOS</span>
-            <span id="belt-status" class="belt-status">RODANDO</span>
+            <span id="belt-status" class="belt-status">Rodando </span>
           </div>
 
           <div class="belt-viewport">
@@ -345,11 +345,8 @@
     </section>
 
     <!-- ==================================================================
-         ATO 3 — MÚSICA & BANDA INDIE
-         Transição ao rolar:
-         - Lado A (Indie BR)       -> Cianotipia azul (inspirada na capa do QEVA)
-         - Lado B (Internacionais) -> P&B minimalista (Joy Division / Unknown Pleasures)
-         ================================================================== -->
+           MÚSICA & BANDA INDIE
+      ================================================================== -->
     <section id="ato-musica" class="act act-indie-wrap" aria-labelledby="indie-heading">
 
       <!-- LADO A — INDIE BRASILEIRO (Cianotipia azul QEVA) -->
@@ -389,10 +386,10 @@
           <!-- Cabeçalho editorial Lado A -->
           <div class="indie-header">
             <div>
-              <p class="indie-kicker">03 · LADO A · CIANOTIPIA BR</p>
+              <p class="indie-kicker">CIANOTIPIA BR</p>
               <h2 id="indie-heading" class="indie-title">Indie Brasileiro</h2>
               <p class="indie-lead">
-                Um dos meus hobbies favoritos é tocar Violão. Também gosto de ouvir letras sinceras e o indie brasileiro que não saem da cabeça.
+                Meu gosto musical é bem diverso, eu gosto muito de rock BR, Legião urbana, Charlie brown, Barão Vermelho, Engenheiros do Hawaii etc... Mas oque me pega mesmo é a vibe que as músicas indie brasileiras midwest emo transmitem.
               </p>
             </div>
           </div>
@@ -455,7 +452,7 @@
 
               <div class="tracklist-body">
                 <div class="side-block">
-                  <h3 class="side-heading">Lado A — Indie BR</h3>
+                  <h3 class="side-heading">Indie BR</h3>
                   <ol class="band-list">
                     <li>
                       <span class="track-num">01</span>
@@ -486,7 +483,7 @@
 
           <!-- Ponte visual para o Lado B ao rolar -->
           <div class="indie-flip-bridge">
-            <a href="#ato-musica-intl" class="indie-flip-link">// virando o disco · lado B ↓</a>
+            <a href="#ato-musica-intl" class="indie-flip-link">Mas e internacionais?</a>
           </div>
 
         </div>
@@ -516,10 +513,10 @@
           <!-- Cabeçalho editorial Lado B -->
           <div class="indie-header">
             <div>
-              <p class="indie-kicker">03 · LADO B · UNKNOWN PLEASURES</p>
+              <p class="indie-kicker">UNKNOWN PLEASURES</p>
               <h3 class="indie-title">Pós-Punk &amp; Alt Rock</h3>
               <p class="indie-lead">
-                Quando viro o disco: linhas de baixo marcadas, estética monocromática e os clássicos melancólicos de fora.
+                Talvez eu tenha sido convertido pelos meus amigos.
               </p>
             </div>
           </div>
@@ -528,7 +525,7 @@
           <div class="indie-grid">
 
             <!-- Vinil girando Lado B (com suporte opcional a MP3 via data-audio-src) -->
-            <div class="indie-panel vinyl-deck" data-audio-src="">
+            <div class="indie-panel vinyl-deck" data-audio-src="./assets/audio/disorder.mp3">
               <div class="indie-panel-head">
                 <span>NA AGULHA</span>
                 <span>STEREO · LP</span>
@@ -565,26 +562,54 @@
                       <span></span><span></span><span></span><span></span><span></span>
                     </div>
                   </div>
-                  <p class="track-note">Edite esta faixa e o link do Spotify — ou coloque um MP3 em <code>./assets/audio/preview.mp3</code>.</p>
 
                   <div class="music-controls">
                     <button type="button" class="indie-btn indie-btn-primary js-music-play" aria-pressed="false">
                       <span class="js-play-icon" aria-hidden="true">▶</span>
                       <span class="js-play-label">Girar vinil</span>
                     </button>
-                    <a class="indie-btn indie-btn-secondary" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">
-                      <span>Spotify</span>
+                    <a class="indie-btn indie-btn-secondary" href="https://youtu.be/5BIElTtN6Fs" target="_blank" rel="noopener noreferrer">
+                      <span>Youtube</span>
                       <span aria-hidden="true">↗</span>
                     </a>
                   </div>
 
                   <div class="audio-progress-wrap js-audio-progress-wrap" hidden>
-                    <div class="audio-progress-track" aria-hidden="true">
+                    <div class="audio-progress-track js-audio-progress-track" aria-hidden="true">
                       <div class="audio-progress-bar js-audio-progress-bar"></div>
                     </div>
                     <div class="audio-time-row">
                       <span class="js-audio-current-time">0:00</span>
                       <span class="js-audio-duration">0:00</span>
+                    </div>
+                    <div class="audio-volume-row">
+                      <button
+                        type="button"
+                        class="volume-toggle js-volume-toggle"
+                        aria-pressed="false"
+                        aria-label="Silenciar ou ativar som"
+                      >
+                        <svg class="vol-icon vol-icon-on" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                        </svg>
+                        <svg class="vol-icon vol-icon-muted" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                          <line x1="23" y1="9" x2="17" y2="15"></line>
+                          <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                      </button>
+                      <input
+                        type="range"
+                        class="volume-slider js-volume-slider"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="70"
+                        aria-label="Volume da música"
+                      >
+                      <span class="volume-value js-volume-value">70%</span>
                     </div>
                   </div>
 
@@ -597,12 +622,12 @@
             <div class="indie-panel tracklist-card">
               <div class="indie-panel-head">
                 <span>ROTAÇÃO FAVORITA</span>
-                <span>LADO B · INTL</span>
+                <span>INTL</span>
               </div>
 
               <div class="tracklist-body">
                 <div class="side-block">
-                  <h3 class="side-heading">Lado B — Internacionais</h3>
+                  <h3 class="side-heading">Internacionais</h3>
                   <ol class="band-list">
                     <li>
                       <span class="track-num">01</span>
@@ -619,6 +644,11 @@
                       <span class="band-name">Radiohead</span>
                       <span class="band-tag">alt rock</span>
                     </li>
+                    <li>
+                      <span class="track-num">04</span>
+                      <span class="band-name">My Chemical Romance</span>
+                      <span class="band-tag">Emo rock</span>
+                    </li>
                   </ol>
                 </div>
               </div>
@@ -626,19 +656,31 @@
 
           </div>
 
-          <!-- Card de Banda dos Amigos / Cover de Joy Division (abre no lightbox junto com as artes do Ato 2) -->
+          <!-- Card de Banda dos Amigos / Cover de Joy Division (link para o YouTube da Neverhad) -->
           <div class="indie-panel studio-feature">
-            <button type="button" class="gallery-tile studio-tile" aria-label="Ampliar foto: Banda Neverhad ao vivo (cover de Joy Division)">
+            <a
+              href="https://www.youtube.com/@NeverHad.Oficial"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="studio-tile"
+              aria-label="Abrir canal da banda Neverhad no YouTube"
+            >
               <span class="studio-photo-wrap">
                 <img src="./assets/images/nevehad.jpeg" alt="Banda Neverhad tocando cover de Joy Division ao vivo no palco" loading="lazy">
               </span>
               <span class="studio-caption-wrap">
-                <span class="studio-kicker">AO VIVO · BANDA DOS AMIGOS</span>
-                <span class="gallery-tile-caption studio-caption">Neverhad</span>
-                <span class="studio-desc">A banda dos meus amigos.</span>
-                <span class="gallery-tile-date studio-tag">COVER DE JOY DIVISION</span>
+                <span class="studio-text-col">
+                  <span class="studio-kicker">AO VIVO</span>
+                  <span class="gallery-tile-caption studio-caption">Neverhad</span>
+                  <span class="studio-desc">A banda dos meus amigos.</span>
+                  <span class="gallery-tile-date studio-tag">COVER DE JOY DIVISION</span>
+                  <span class="studio-yt-hint">YouTube ↗</span>
+                </span>
+                <span class="studio-band-logo" aria-hidden="true">
+                  <img src="./assets/images/neverhad-logo.png" alt="">
+                </span>
               </span>
-            </button>
+            </a>
           </div>
 
         </div>
@@ -657,9 +699,7 @@
         <!-- OSD de Videocassete / TV CRT -->
         <div class="vhs-osd" aria-hidden="true">
           <div class="vhs-osd-left">
-            <span class="vhs-play">PLAY ▶</span>
-            <span class="vhs-mode">SP</span>
-            <span id="vhs-channel" class="vhs-channel">CH-01 ANIMES</span>
+            <span id="vhs-channel" class="vhs-channel">ANIMES</span>
           </div>
           <div class="vhs-osd-right">
             <span class="vhs-rec"><span class="vhs-rec-dot"></span>REC</span>
@@ -670,10 +710,10 @@
         <!-- Cabeçalho + switch Animes | Séries | Filmes -->
         <div class="vhs-header">
           <div>
-            <p class="vhs-kicker">04 · FITA VHS · CATÁLOGO</p>
+            <p class="vhs-kicker">CATÁLOGO</p>
             <h2 id="vhs-heading" class="vhs-title">O que eu assisto</h2>
             <p class="vhs-lead">
-              Animes, séries e filmes que marcaram minhas madrugadas — sintonize o canal.
+              Animes, séries e filmes.
             </p>
           </div>
 
@@ -698,7 +738,7 @@
             </div>
             <h3 class="vhs-tape-title">Attack on Titan</h3>
             <p class="vhs-tape-meta">2013 · Ação / Dark Fantasy</p>
-            <p class="vhs-tape-note">Uma obra de arte do início ao fim, se você nunca viu, veja.</p>
+            <p class="vhs-tape-note">Uma obra de arte, se você nunca viu, veja. É incrível como o anime de conecta do início ao fim, cada detalhe, cada plot...</p>
           </article>
 
           <article class="vhs-tape" data-stripe="amber">
@@ -713,7 +753,7 @@
             </div>
             <h3 class="vhs-tape-title">Code Geass</h3>
             <p class="vhs-tape-meta">2006 · Mecha / Estratégia</p>
-            <p class="vhs-tape-note">Xadrez político e reviravoltas absurdas.</p>
+            <p class="vhs-tape-note">Xadrez político e plots absurdos.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="green">
@@ -754,9 +794,14 @@
               <span class="vhs-tape-num">FITA #01</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Mr. Robot">
+                <source src="./assets/images/series-mr-robot.mp4" type="video/mp4">
+              </video>
+            </div>
             <h3 class="vhs-tape-title">Mr. Robot</h3>
             <p class="vhs-tape-meta">2015 · Thriller / InfoSec</p>
-            <p class="vhs-tape-note">Hacking realista, direção autoral e trilha sonora marcante.</p>
+            <p class="vhs-tape-note">Hacking realista, o motivo de eu estudar cybersegurança.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="amber">
@@ -764,9 +809,14 @@
               <span class="vhs-tape-num">FITA #02</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Breaking Bad">
+                <source src="./assets/images/series-breaking-bad.mp4" type="video/mp4">
+              </video>
+            </div>
             <h3 class="vhs-tape-title">Breaking Bad</h3>
-            <p class="vhs-tape-meta">2008 · Drama / Sobrevivência</p>
-            <p class="vhs-tape-note">Adaptação que honra o peso emocional dos jogos.</p>
+            <p class="vhs-tape-meta">2008 · Drama / Crime</p>
+            <p class="vhs-tape-note">A transformação de Walter White em Heisenberg é mt f*da.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="cyan">
@@ -774,9 +824,14 @@
               <span class="vhs-tape-num">FITA #03</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
-            <h3 class="vhs-tape-title">Severance</h3>
-            <p class="vhs-tape-meta">2022 · Sci-Fi / Mistério</p>
-            <p class="vhs-tape-note">Tensão silenciosa e estética corporativa surreal.</p>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Arcane">
+                <source src="./assets/images/series-arcane.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="vhs-tape-title">Arcane</h3>
+            <p class="vhs-tape-meta">2021 · Animação / Steampunk</p>
+            <p class="vhs-tape-note">Uma série com uma história e traços incríveis da riot.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="pink">
@@ -784,9 +839,14 @@
               <span class="vhs-tape-num">FITA #04</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Dark">
+                <source src="./assets/images/series-dark.mp4" type="video/mp4">
+              </video>
+            </div>
             <h3 class="vhs-tape-title">Dark</h3>
             <p class="vhs-tape-meta">2017 · Mistério / Sci-Fi</p>
-            <p class="vhs-tape-note">Quebra-cabeça perfeito onde cada detalhe se conecta.</p>
+            <p class="vhs-tape-note">Viagem no tempo (deu para perceber que eu gosto de viagem no tempo) vai explodir sua mente, mas é muito bom!.</p>
           </article>
         </div>
 
@@ -797,9 +857,14 @@
               <span class="vhs-tape-num">FITA #01</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
-            <h3 class="vhs-tape-title">Blade Runner 2049</h3>
-            <p class="vhs-tape-meta">2017 · Sci-Fi / Cyberpunk</p>
-            <p class="vhs-tape-note">Fotografia, som e atmosfera de outro planeta.</p>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Por Água Abaixo">
+                <source src="./assets/images/movie-flushed-away.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="vhs-tape-title">Por água abaixo</h3>
+            <p class="vhs-tape-meta">2006 · Animação / Comédia</p>
+            <p class="vhs-tape-note">Esse filme fez minha infância. Me lembro muito bem das lesmas cantoras KKK.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="amber">
@@ -807,9 +872,14 @@
               <span class="vhs-tape-num">FITA #02</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Interestelar">
+                <source src="./assets/images/movie-interstellar.mp4" type="video/mp4">
+              </video>
+            </div>
             <h3 class="vhs-tape-title">Interestelar</h3>
             <p class="vhs-tape-meta">2014 · Sci-Fi / Drama</p>
-            <p class="vhs-tape-note">Órgão de tubo, relatividade e emoção no máximo.</p>
+            <p class="vhs-tape-note">Um filme que mistura ciência, teoria da relatividade e viagem no tempo, desde criança eu sempre gostei de astronomia.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="pink">
@@ -817,9 +887,14 @@
               <span class="vhs-tape-num">FITA #03</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
-            <h3 class="vhs-tape-title">Her</h3>
-            <p class="vhs-tape-meta">2013 · Drama / Sci-Fi</p>
-            <p class="vhs-tape-note">Paleta quente e reflexão direta sobre tecnologia e afeto.</p>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Coraline">
+                <source src="./assets/images/movie-coraline.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="vhs-tape-title">Coraline</h3>
+            <p class="vhs-tape-meta">2009 · Animação / Fantasia Sombria</p>
+            <p class="vhs-tape-note">Stop-motion impecável, mas as teorias e histórias por trás da narrativa deixam o filme ainda mais interessante.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="green">
@@ -827,15 +902,19 @@
               <span class="vhs-tape-num">FITA #04</span>
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
-            <h3 class="vhs-tape-title">Clube da Luta</h3>
-            <p class="vhs-tape-meta">1999 · Drama / Thriller</p>
-            <p class="vhs-tape-note">Edição frenética, sátira ácida e final inesquecível.</p>
+            <div class="vhs-media">
+              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Frankenweenie">
+                <source src="./assets/images/movie-frankenweenie.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3 class="vhs-tape-title">Frankenweenie</h3>
+            <p class="vhs-tape-meta">2012 · Animação / Terror</p>
+            <p class="vhs-tape-note">Ok talvez a morte do cachorro e o dono tentando ressuscitá-lo a quaquer custo tenha me tirado umas lágrimas na infância.</p>
           </article>
         </div>
 
         <!-- Rodapé -->
         <footer class="site-footer vhs-footer">
-          <p class="footer-note">kennedy k</p>
           <p class="footer-note">FIM.</p>
         </footer>
 

@@ -127,9 +127,13 @@
       const playIcon = deck.querySelector(".js-play-icon");
       const playLabel = deck.querySelector(".js-play-label");
       const progressWrap = deck.querySelector(".js-audio-progress-wrap");
+      const progressTrack = deck.querySelector(".js-audio-progress-track");
       const progressBar = deck.querySelector(".js-audio-progress-bar");
       const currentTimeEl = deck.querySelector(".js-audio-current-time");
       const durationEl = deck.querySelector(".js-audio-duration");
+      const volToggle = deck.querySelector(".js-volume-toggle");
+      const volSlider = deck.querySelector(".js-volume-slider");
+      const volValue = deck.querySelector(".js-volume-value");
       const statusEl = deck.querySelector(".js-music-status");
 
       if (!discBtn || !playBtn) return;
@@ -138,6 +142,24 @@
       let audio = null;
       let audioUsable = false;
       let isPlaying = false;
+      let lastNonZeroVolume = 0.7;
+
+      function syncVolumeUI() {
+        if (!audio) return;
+        const pct = Math.round((audio.muted ? 0 : audio.volume) * 100);
+        if (volSlider) {
+          volSlider.value = String(pct);
+          volSlider.style.setProperty("--vol-pct", pct + "%");
+        }
+        if (volValue) {
+          volValue.textContent = pct + "%";
+        }
+        if (volToggle) {
+          const muted = pct === 0;
+          volToggle.classList.toggle("is-muted", muted);
+          volToggle.setAttribute("aria-pressed", String(muted));
+        }
+      }
 
       function updateUI(statusMessage) {
         deck.classList.toggle("is-playing", isPlaying);
@@ -174,8 +196,44 @@
         try {
           audio = new Audio(rawSrc);
           audio.preload = "metadata";
+          audio.volume = lastNonZeroVolume;
           audioUsable = true;
           if (progressWrap) progressWrap.hidden = false;
+          syncVolumeUI();
+
+          if (volSlider) {
+            volSlider.addEventListener("input", () => {
+              const v = Math.max(0, Math.min(1, Number(volSlider.value) / 100));
+              audio.volume = v;
+              audio.muted = v === 0;
+              if (v > 0) lastNonZeroVolume = v;
+              syncVolumeUI();
+            });
+          }
+
+          if (volToggle) {
+            volToggle.addEventListener("click", () => {
+              if (audio.muted || audio.volume === 0) {
+                audio.muted = false;
+                audio.volume = lastNonZeroVolume || 0.7;
+              } else {
+                lastNonZeroVolume = audio.volume || 0.7;
+                audio.muted = true;
+              }
+              syncVolumeUI();
+            });
+          }
+
+          if (progressTrack) {
+            progressTrack.addEventListener("click", (event) => {
+              if (!audio || !(audio.duration > 0)) return;
+              const rect = progressTrack.getBoundingClientRect();
+              const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+              audio.currentTime = ratio * audio.duration;
+              if (progressBar) progressBar.style.width = (ratio * 100).toFixed(2) + "%";
+              if (currentTimeEl) currentTimeEl.textContent = formatTime(audio.currentTime);
+            });
+          }
 
           audio.addEventListener("loadedmetadata", () => {
             if (durationEl) durationEl.textContent = formatTime(audio.duration);
