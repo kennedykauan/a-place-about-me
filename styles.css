@@ -928,14 +928,22 @@ a {
 
 /* ============================================================================
    ATO 3 — MÚSICA & BANDA INDIE
-   Indie BR (br)      -> Cianotipia azul analógica (inspirada na capa do QEVA)
-   Internacionais     -> P&B monocromático (Joy Division / Unknown Pleasures)
+   Lado A (Indie BR)       -> Cianotipia azul analógica (inspirada na capa do QEVA)
+   Lado B (Internacionais) -> P&B monocromático (Joy Division / Unknown Pleasures)
    ============================================================================ */
+.act-indie-wrap {
+  padding: 0;
+}
+
 .act-indie {
   padding: clamp(32px, 6vw, 60px) 0 clamp(36px, 6vw, 60px);
   background: var(--indie-bg);
   color: var(--indie-ink);
   position: relative;
+}
+
+.indie-side {
+  scroll-margin-top: 56px;
 }
 
 /* Textura sutil de granulado fotográfico / cianotipia */
@@ -948,12 +956,11 @@ a {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
 }
 
-/* Tema Indie BR: Cianotipia azul (QEVA — Quem É Você Alice?) */
-#ato-musica[data-indie-theme="br"] {
+/* Lado A — Indie BR: Cianotipia azul (QEVA — Quem É Você Alice?) */
+.act-indie[data-indie-theme="br"] {
   --indie-bg:
     radial-gradient(ellipse 75% 55% at 22% 18%, rgba(112, 168, 206, 0.24), transparent 68%),
-    radial-gradient(ellipse 65% 50% at 82% 85%, rgba(12, 28, 46, 0.55), transparent 72%),
-    linear-gradient(180deg, #1b3b57 0%, #2a567a 38%, #1e405e 76%, #142c44 100%);
+    linear-gradient(180deg, #1b3b57 0%, #2a567a 36%, #1e405e 68%, #0d1c2e 86%, #070709 100%);
   --indie-panel: rgba(13, 33, 52, 0.72);
   --indie-head: rgba(9, 24, 39, 0.84);
   --indie-ink: #f1f7fc;
@@ -971,8 +978,8 @@ a {
   border-top: 1px solid rgba(232, 242, 251, 0.26);
 }
 
-/* Tema Internacionais: P&B monocromático (Joy Division — Unknown Pleasures) */
-#ato-musica[data-indie-theme="intl"] {
+/* Lado B — Internacionais: P&B monocromático (Joy Division — Unknown Pleasures) */
+.act-indie[data-indie-theme="intl"] {
   --indie-bg: #070709;
   --indie-panel: #0f0f12;
   --indie-head: #09090b;
@@ -988,7 +995,16 @@ a {
   --indie-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.95);
   --indie-eq: #f4f4f6;
   --indie-wave: #f4f4f6;
-  border-top: 1px solid rgba(244, 244, 246, 0.22);
+}
+
+.act-indie[data-indie-theme="br"]::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+
+.act-indie[data-indie-theme="intl"]::before {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 120px, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 120px, #000 100%);
 }
 
 .indie-shell {
@@ -1003,10 +1019,6 @@ a {
   width: min(100%, 360px);
   margin: 0 auto 2px;
   color: var(--indie-wave);
-}
-
-.art-divider[hidden] {
-  display: none;
 }
 
 .art-divider svg {
@@ -1047,57 +1059,31 @@ a {
   max-width: 58ch;
 }
 
-/* Switch unificado Indie BR / Internacionais */
-.indie-theme-switch {
+/* Ponte visual entre Lado A (Indie BR) e Lado B (Internacionais) */
+.indie-flip-bridge {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.indie-flip-link {
   display: inline-flex;
-  flex-wrap: nowrap;
   align-items: center;
-  gap: 4px;
-  align-self: flex-start;
-  flex-shrink: 0;
-  padding: 5px 6px;
-  background: var(--indie-head);
-  border: 1px solid var(--indie-border-strong);
+  gap: 8px;
+  padding: 8px 16px;
   border-radius: 999px;
-  white-space: nowrap;
-}
-
-#ato-musica[data-indie-theme="intl"] .indie-theme-switch {
-  border-radius: 2px;
-}
-
-.switch-label {
+  text-decoration: none;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: var(--indie-dim);
-  padding-inline: 6px 2px;
-}
-
-.theme-pill {
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  cursor: pointer;
-  background: transparent;
-  border: 1px solid transparent;
+  font-size: 0.76rem;
   color: var(--indie-soft);
-  white-space: nowrap;
+  background: var(--indie-head);
+  border: 1px dashed var(--indie-border-strong);
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
-#ato-musica[data-indie-theme="intl"] .theme-pill {
-  border-radius: 1px;
-}
-
-#ato-musica[data-indie-theme="br"] .theme-pill[aria-pressed="true"] {
-  background: #eef6fc;
-  color: #11263a;
-}
-
-#ato-musica[data-indie-theme="intl"] .theme-pill[aria-pressed="true"] {
-  background: #f4f4f6;
-  color: #070709;
+.indie-flip-link:hover {
+  color: var(--indie-ink);
+  border-color: var(--indie-ink);
 }
 
 .indie-grid {
@@ -1129,17 +1115,122 @@ a {
   color: var(--indie-dim);
 }
 
-.side-block[hidden],
-[data-side-panel][hidden] {
-  display: none;
-}
-
-#ato-musica[data-indie-theme="br"] .studio-photo-wrap img {
+.act-indie[data-indie-theme="br"] .studio-photo-wrap img {
   filter: saturate(0.86) contrast(1.05);
 }
 
-#ato-musica[data-indie-theme="intl"] .studio-photo-wrap img {
+.act-indie[data-indie-theme="intl"] .studio-photo-wrap img {
   filter: grayscale(100%) contrast(1.1);
+}
+
+.act-indie[data-indie-theme="intl"] .vinyl-label img {
+  filter: grayscale(100%) contrast(1.15);
+}
+
+/* Card de Clipe (YouTube facade leve no Lado A) */
+.clip-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.clip-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #08131f;
+  border: 1px solid var(--indie-border-strong);
+}
+
+.clip-facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.clip-facade img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92) contrast(1.04);
+  transition: transform 0.35s ease, filter 0.25s ease;
+}
+
+.clip-facade:hover img,
+.clip-facade:focus-visible img {
+  transform: scale(1.03);
+  filter: saturate(1) contrast(1.06);
+}
+
+.clip-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  font-size: 1.25rem;
+  background: rgba(238, 246, 252, 0.92);
+  color: var(--indie-btn-ink);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 26px rgba(6, 17, 29, 0.55);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.clip-facade:hover .clip-play-btn,
+.clip-facade:focus-visible .clip-play-btn {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #ffffff;
+}
+
+.clip-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--indie-ink);
+  background: rgba(9, 24, 39, 0.84);
+  border: 1px solid var(--indie-border-strong);
+}
+
+.clip-iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.clip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.clip-titles {
+  min-width: 0;
+  text-align: left;
+}
+
+.clip-titles .track-title {
+  font-size: 1.32rem;
 }
 
 /* Toca-discos */
@@ -1648,6 +1739,10 @@ a {
   overflow: hidden;
   border-radius: 6px;
   background: #0a0c10;
+}
+
+.lightbox-photo-wrap.is-video {
+  aspect-ratio: 16 / 9;
 }
 
 .lightbox-photo-wrap img,

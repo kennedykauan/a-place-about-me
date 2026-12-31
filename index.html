@@ -69,7 +69,7 @@
 
             <div class="dev-progress-wrap" aria-label="Progresso da graduação em Engenharia de Software: 25%">
               <div class="dev-progress-labels">
-                <span>Graduação · Engenharia de Software</span>
+                <span>Graduação</span>
                 <span class="dev-progress-pct">25%</span>
               </div>
               <div class="dev-progress-track" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
@@ -127,7 +127,7 @@
                   </span>
                   <span class="dev-link-body">
                     <span class="dev-link-title">Musicas</span>
-                    <span class="dev-link-sub">Minhas Playlists e Músicas</span>
+                    <span class="dev-link-sub">Minhas Playlists Duvidosas</span>
                   </span>
                   <span class="dev-link-arrow" aria-hidden="true">↗</span>
                 </a>
@@ -208,8 +208,6 @@
             <source src="./assets/images/oni-banner.mp4" type="video/mp4">
           </video>
           <figcaption class="banner-hud-tag">
-            <span>CYCLE 01 // COLONY ONLINE</span>
-            <span class="banner-dot" aria-hidden="true">•</span>
             <span>OXYGEN NOT INCLUDED</span>
           </figcaption>
         </figure>
@@ -217,7 +215,7 @@
         <!-- Card Alter-Ego Gamer -->
         <div class="pixel-panel alter-ego-card">
           <div class="panel-bar">
-            <h2 id="games-heading" class="panel-title">02 // .EXE</h2>
+            <h2 id="games-heading" class="panel-title">.EXE</h2>
             <span class="panel-badge">PIXEL ART</span>
           </div>
 
@@ -294,7 +292,7 @@
         <!-- Galeria hi-bit (3 artes gamer) -->
         <div class="pixel-panel">
           <div class="panel-bar">
-            <h3 class="panel-title">FAV</h3>
+            <h3 class="panel-title">GENEROS FAVORITOS</h3>
             <span class="panel-badge">TOQUE PARA AMPLIAR</span>
           </div>
 
@@ -308,20 +306,22 @@
                   muted
                   playsinline
                   preload="auto"
+                  data-loop-start="3.55"
+                  data-loop-end="7.48"
                   aria-label="Gameplay oficial de Aliens: Dark Descent"
                 >
-                  <source src="./assets/images/aliens-dark-descent-gameplay.mp4" type="video/mp4">
+                  <source src="./assets/images/aliens-dark-descent-gameplay.mp4#t=3.55" type="video/mp4">
                 </video>
               </span>
               <span class="shot-meta">
-                <span class="gallery-tile-caption">Esquadrão tático</span>
+                <span class="gallery-tile-caption">RTS</span>
                 <span class="gallery-tile-date tag-aliens">ALIENS: DARK DESCENT</span>
               </span>
             </button>
 
             <button type="button" class="gallery-tile pixel-shot" aria-label="Ampliar arte: Factorio">
               <span class="shot-frame">
-                <img src="./assets/images/roboport.gif" alt="GIF animado de um Roboport do Factorio recarregando robôs logísticos" loading="lazy">
+                <img src="./assets/images/train.gif" alt="GIF animado de um Roboport do Factorio recarregando robôs logísticos" loading="lazy">
               </span>
               <span class="shot-meta">
                 <span class="gallery-tile-caption">Automação</span>
@@ -334,7 +334,7 @@
                 <img src="./assets/images/games-the-last-of-us-part-2-ellie.avif" alt="Ellie em The Last of Us Part II" loading="lazy">
               </span>
               <span class="shot-meta">
-                <span class="gallery-tile-caption">Ellie</span>
+                <span class="gallery-tile-caption">Narrativa</span>
                 <span class="gallery-tile-date tag-tlou">THE LAST OF US - PART II</span>
               </span>
             </button>
@@ -346,235 +346,304 @@
 
     <!-- ==================================================================
          ATO 3 — MÚSICA & BANDA INDIE
-         Switch unificado:
-         - Indie BR       -> Cianotipia azul (inspirada na capa do QEVA)
-         - Internacionais -> P&B minimalista (Joy Division / Unknown Pleasures)
+         Transição ao rolar:
+         - Lado A (Indie BR)       -> Cianotipia azul (inspirada na capa do QEVA)
+         - Lado B (Internacionais) -> P&B minimalista (Joy Division / Unknown Pleasures)
          ================================================================== -->
-    <section id="ato-musica" class="act act-indie" data-indie-theme="br" aria-labelledby="indie-heading">
-      <div class="act-container indie-shell">
+    <section id="ato-musica" class="act act-indie-wrap" aria-labelledby="indie-heading">
 
-        <!-- Divisória Indie BR: casinha de treliça em traço de giz (inspirada no QEVA) -->
-        <div class="art-divider qeva-divider" data-side-panel="br" aria-hidden="true">
-          <svg viewBox="0 0 360 92" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-            <!-- horizonte e mato sutil -->
-            <path d="M0 78 H92 M276 78 H360" opacity="0.45"/>
-            <path d="M18 78 Q30 62 46 66 Q60 56 76 78" opacity="0.35"/>
-            <path d="M292 78 Q306 60 322 65 Q336 60 348 78" opacity="0.35"/>
-            <!-- base e parede lateral da casinha -->
-            <path d="M138 78 L158 56 L222 56 L246 78"/>
-            <path d="M222 56 L246 56 L262 78"/>
-            <path d="M158 56 V78 M222 56 V78 M234 56 V78 M246 56 V78" opacity="0.45"/>
-            <!-- janela pequena -->
-            <rect x="218" y="34" width="10" height="16" opacity="0.65"/>
-            <path d="M223 34 V50 M218 42 H228" opacity="0.5"/>
-            <!-- telhado de treliça geométrica em branco giz -->
-            <path d="M136 56 L168 14 L222 14 L248 56" stroke-width="1.6"/>
-            <path d="M162 14 H228" stroke-width="1.6"/>
-            <!-- vigas diagonais -->
-            <path d="M144 56 L176 14 M156 56 L186 14 M168 56 L196 14 M180 56 L206 14 M192 56 L216 14 M204 56 L224 22"/>
-            <!-- ripas horizontais -->
-            <path d="M144 48 H242 M150 39 H238 M156 30 H232 M162 21 H226" opacity="0.82"/>
-            <!-- cruzamento fino estilo armação -->
-            <path d="M148 56 L212 18 M168 56 L222 24 M188 56 L230 34 M208 56 L238 42" opacity="0.55"/>
-            <!-- pequenas marcas de grão/giz -->
-            <circle cx="48" cy="24" r="1.2" fill="currentColor" stroke="none" opacity="0.5"/>
-            <circle cx="88" cy="18" r="1" fill="currentColor" stroke="none" opacity="0.35"/>
-            <circle cx="312" cy="26" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
-          </svg>
-        </div>
+      <!-- LADO A — INDIE BRASILEIRO (Cianotipia azul QEVA) -->
+      <div id="ato-musica-br" class="act-indie indie-side" data-indie-theme="br">
+        <div class="act-container indie-shell">
 
-        <!-- Divisória Internacionais: ondas pulsar (Joy Division — Unknown Pleasures) -->
-        <div class="art-divider pulsar-divider" data-side-panel="intl" hidden aria-hidden="true">
-          <svg viewBox="0 0 360 96" fill="none" stroke="currentColor" stroke-width="1.35">
-            <path d="M0 10 H116 L128 9 L140 6 L152 9 L164 4 L176 8 L188 2 L200 9 L212 5 L224 9 L236 10 H360"/>
-            <path d="M0 18 H112 L124 17 L136 13 L148 17 L160 10 L174 16 L186 7 L200 16 L214 12 L228 17 L242 18 H360"/>
-            <path d="M0 26 H108 L120 25 L134 20 L146 24 L158 15 L172 22 L184 12 L198 23 L212 17 L226 24 L240 26 H360"/>
-            <path d="M0 34 H104 L118 33 L132 27 L146 32 L160 21 L176 29 L188 18 L202 31 L216 24 L232 32 L248 34 H360"/>
-            <path d="M0 42 H100 L114 41 L128 34 L144 40 L158 26 L174 37 L186 24 L200 39 L214 31 L230 40 L246 42 H360"/>
-            <path d="M0 50 H102 L116 49 L130 41 L144 47 L160 32 L174 45 L188 30 L204 47 L218 39 L234 48 L248 50 H360"/>
-            <path d="M0 58 H106 L120 57 L134 50 L148 55 L162 41 L176 53 L190 38 L204 54 L220 47 L236 56 L250 58 H360"/>
-            <path d="M0 66 H110 L124 65 L138 58 L152 63 L166 51 L180 61 L194 48 L208 62 L222 57 L236 65 L250 66 H360"/>
-            <path d="M0 74 H114 L128 73 L142 67 L156 72 L170 61 L184 70 L198 59 L212 71 L226 67 L240 74 H360"/>
-            <path d="M0 82 H118 L134 81 L148 76 L162 80 L176 72 L190 79 L204 71 L218 80 L234 78 L248 82 H360"/>
-            <path d="M0 90 H124 L140 89 L156 85 L172 89 L188 83 L204 88 L220 86 L236 90 H360"/>
-          </svg>
-        </div>
+          <!-- Divisória Indie BR: casinha de treliça em traço de giz (inspirada no QEVA) -->
+          <div class="art-divider qeva-divider" aria-hidden="true">
+            <svg viewBox="0 0 360 92" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <!-- horizonte e mato sutil -->
+              <path d="M0 78 H92 M276 78 H360" opacity="0.45"/>
+              <path d="M18 78 Q30 62 46 66 Q60 56 76 78" opacity="0.35"/>
+              <path d="M292 78 Q306 60 322 65 Q336 60 348 78" opacity="0.35"/>
+              <!-- base e parede lateral da casinha -->
+              <path d="M138 78 L158 56 L222 56 L246 78"/>
+              <path d="M222 56 L246 56 L262 78"/>
+              <path d="M158 56 V78 M222 56 V78 M234 56 V78 M246 56 V78" opacity="0.45"/>
+              <!-- janela pequena -->
+              <rect x="218" y="34" width="10" height="16" opacity="0.65"/>
+              <path d="M223 34 V50 M218 42 H228" opacity="0.5"/>
+              <!-- telhado de treliça geométrica em branco giz -->
+              <path d="M136 56 L168 14 L222 14 L248 56" stroke-width="1.6"/>
+              <path d="M162 14 H228" stroke-width="1.6"/>
+              <!-- vigas diagonais -->
+              <path d="M144 56 L176 14 M156 56 L186 14 M168 56 L196 14 M180 56 L206 14 M192 56 L216 14 M204 56 L224 22"/>
+              <!-- ripas horizontais -->
+              <path d="M144 48 H242 M150 39 H238 M156 30 H232 M162 21 H226" opacity="0.82"/>
+              <!-- cruzamento fino estilo armação -->
+              <path d="M148 56 L212 18 M168 56 L222 24 M188 56 L230 34 M208 56 L238 42" opacity="0.55"/>
+              <!-- pequenas marcas de grão/giz -->
+              <circle cx="48" cy="24" r="1.2" fill="currentColor" stroke="none" opacity="0.5"/>
+              <circle cx="88" cy="18" r="1" fill="currentColor" stroke="none" opacity="0.35"/>
+              <circle cx="312" cy="26" r="1.2" fill="currentColor" stroke="none" opacity="0.45"/>
+            </svg>
+          </div>
 
-        <!-- Cabeçalho editorial + switch unificado (repertório + identidade visual) -->
-        <div class="indie-header">
-          <div>
-            <div data-side-panel="br">
+          <!-- Cabeçalho editorial Lado A -->
+          <div class="indie-header">
+            <div>
               <p class="indie-kicker">03 · LADO A · CIANOTIPIA BR</p>
               <h2 id="indie-heading" class="indie-title">Indie Brasileiro</h2>
               <p class="indie-lead">
-                Um dos meus hobbies favoritos é tocar Violão. Também gosto de ouvir letras sinceras e o indie brasileiro que não sai do repeat.
+                Um dos meus hobbies favoritos é tocar Violão. Também gosto de ouvir letras sinceras e o indie brasileiro que não saem da cabeça.
               </p>
             </div>
-            <div data-side-panel="intl" hidden>
+          </div>
+
+          <!-- Grid Lado A: Toca-discos + Tracklist Indie BR -->
+          <div class="indie-grid">
+
+            <!-- Clipe favorito de Indie BR (click-to-play leve, com fallback para file://) -->
+            <div class="indie-panel clip-card">
+              <div class="indie-panel-head">
+                <span>CLIPE FAVORITO</span>
+                <span>YOUTUBE · HD</span>
+              </div>
+
+              <div class="clip-body">
+                <div
+                  class="clip-player"
+                  data-youtube-id="XP4_IqWUd44"
+                  data-youtube-title="QEVA - se eu ver meu fim (agosto) (Clipe Oficial)"
+                >
+                  <button
+                    type="button"
+                    class="clip-facade"
+                    aria-label="Reproduzir clipe oficial: QEVA — se eu ver meu fim (agosto)"
+                  >
+                    <img
+                      src="./assets/images/qeva-clip-thumb.jpg"
+                      alt="Cena do clipe oficial se eu ver meu fim (agosto) da banda Quem É Você Alice?"
+                      loading="lazy"
+                    >
+                    <span class="clip-play-btn" aria-hidden="true">▶</span>
+                    <span class="clip-badge" aria-hidden="true">CLIPE OFICIAL</span>
+                  </button>
+                </div>
+
+                <div class="clip-meta">
+                  <div class="clip-titles">
+                    <p class="track-title">se eu ver meu fim (agosto)</p>
+                    <p class="track-artist">Quem É Você, Alice? · QEVA</p>
+                  </div>
+                  <a
+                    class="indie-btn indie-btn-secondary"
+                    href="https://youtu.be/XP4_IqWUd44"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>YouTube</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tracklist das Bandas Indie BR -->
+            <div class="indie-panel tracklist-card">
+              <div class="indie-panel-head">
+                <span>ROTAÇÃO FAVORITA</span>
+                <span>LADO A · BR</span>
+              </div>
+
+              <div class="tracklist-body">
+                <div class="side-block">
+                  <h3 class="side-heading">Lado A — Indie BR</h3>
+                  <ol class="band-list">
+                    <li>
+                      <span class="track-num">01</span>
+                      <span class="band-name">Quem É Você Alice?</span>
+                      <span class="band-tag">indie br</span>
+                    </li>
+                    <li>
+                      <span class="track-num">02</span>
+                      <span class="band-name">Chão de Taco</span>
+                      <span class="band-tag">indie br</span>
+                    </li>
+                    <li>
+                      <span class="track-num">03</span>
+                      <span class="band-name">Terno Rei</span>
+                      <span class="band-tag">indie br</span>
+                    </li>
+                    <li>
+                      <span class="track-num">04</span>
+                      <span class="band-name">Bella e o Olmo da Bruxa</span>
+                      <span class="band-tag">indie br</span>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Ponte visual para o Lado B ao rolar -->
+          <div class="indie-flip-bridge">
+            <a href="#ato-musica-intl" class="indie-flip-link">// virando o disco · lado B ↓</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- LADO B — PÓS-PUNK & ALT ROCK / INTERNACIONAIS (Joy Division — Unknown Pleasures) -->
+      <div id="ato-musica-intl" class="act-indie indie-side" data-indie-theme="intl">
+        <div class="act-container indie-shell">
+
+          <!-- Divisória Internacionais: ondas pulsar (Joy Division — Unknown Pleasures) -->
+          <div class="art-divider pulsar-divider" aria-hidden="true">
+            <svg viewBox="0 0 360 96" fill="none" stroke="currentColor" stroke-width="1.35">
+              <path d="M0 10 H116 L128 9 L140 6 L152 9 L164 4 L176 8 L188 2 L200 9 L212 5 L224 9 L236 10 H360"/>
+              <path d="M0 18 H112 L124 17 L136 13 L148 17 L160 10 L174 16 L186 7 L200 16 L214 12 L228 17 L242 18 H360"/>
+              <path d="M0 26 H108 L120 25 L134 20 L146 24 L158 15 L172 22 L184 12 L198 23 L212 17 L226 24 L240 26 H360"/>
+              <path d="M0 34 H104 L118 33 L132 27 L146 32 L160 21 L176 29 L188 18 L202 31 L216 24 L232 32 L248 34 H360"/>
+              <path d="M0 42 H100 L114 41 L128 34 L144 40 L158 26 L174 37 L186 24 L200 39 L214 31 L230 40 L246 42 H360"/>
+              <path d="M0 50 H102 L116 49 L130 41 L144 47 L160 32 L174 45 L188 30 L204 47 L218 39 L234 48 L248 50 H360"/>
+              <path d="M0 58 H106 L120 57 L134 50 L148 55 L162 41 L176 53 L190 38 L204 54 L220 47 L236 56 L250 58 H360"/>
+              <path d="M0 66 H110 L124 65 L138 58 L152 63 L166 51 L180 61 L194 48 L208 62 L222 57 L236 65 L250 66 H360"/>
+              <path d="M0 74 H114 L128 73 L142 67 L156 72 L170 61 L184 70 L198 59 L212 71 L226 67 L240 74 H360"/>
+              <path d="M0 82 H118 L134 81 L148 76 L162 80 L176 72 L190 79 L204 71 L218 80 L234 78 L248 82 H360"/>
+              <path d="M0 90 H124 L140 89 L156 85 L172 89 L188 83 L204 88 L220 86 L236 90 H360"/>
+            </svg>
+          </div>
+
+          <!-- Cabeçalho editorial Lado B -->
+          <div class="indie-header">
+            <div>
               <p class="indie-kicker">03 · LADO B · UNKNOWN PLEASURES</p>
-              <p class="indie-title" role="heading" aria-level="2">Pós-Punk &amp; Alt Rock</p>
+              <h3 class="indie-title">Pós-Punk &amp; Alt Rock</h3>
               <p class="indie-lead">
                 Quando viro o disco: linhas de baixo marcadas, estética monocromática e os clássicos melancólicos de fora.
               </p>
             </div>
           </div>
 
-          <div class="indie-theme-switch" role="group" aria-label="Alternar entre Indie BR e Internacionais">
-            <span class="switch-label">Lado:</span>
-            <button type="button" class="theme-pill" data-set-side="br" aria-pressed="true">Indie BR</button>
-            <button type="button" class="theme-pill" data-set-side="intl" aria-pressed="false">Internacionais</button>
-          </div>
-        </div>
+          <!-- Grid Lado B: Toca-discos + Tracklist Internacionais -->
+          <div class="indie-grid">
 
-        <!-- Grid: Toca-discos + Tracklist de Bandas Favoritas -->
-        <div class="indie-grid">
+            <!-- Vinil girando Lado B (com suporte opcional a MP3 via data-audio-src) -->
+            <div class="indie-panel vinyl-deck" data-audio-src="">
+              <div class="indie-panel-head">
+                <span>NA AGULHA</span>
+                <span>STEREO · LP</span>
+              </div>
 
-          <!-- Vinil girando (com suporte opcional a MP3 via data-audio-src) -->
-          <div id="music-card" class="indie-panel vinyl-deck" data-audio-src="">
-            <div class="indie-panel-head">
-              <span>NA AGULHA</span>
-              <span>STEREO · LP</span>
-            </div>
-
-            <div class="vinyl-body">
-              <div class="turntable">
-                <button type="button" id="vinyl-toggle" class="vinyl-disc-btn" aria-pressed="false" aria-label="Girar ou pausar o disco de vinil">
-                  <span class="vinyl-disc" aria-hidden="true">
-                    <span class="vinyl-sheen"></span>
-                    <span class="vinyl-label">
-                      <img
-                        src="./assets/images/vinyl-cover.jpg"
-                        alt="Capa pixel art noturna de janela chuvosa com violão e vitrola"
-                      >
-                      <span class="vinyl-spindle"></span>
+              <div class="vinyl-body">
+                <div class="turntable">
+                  <button type="button" class="vinyl-disc-btn" aria-pressed="false" aria-label="Girar ou pausar o disco de vinil — Disorder">
+                    <span class="vinyl-disc" aria-hidden="true">
+                      <span class="vinyl-sheen"></span>
+                      <span class="vinyl-label">
+                        <img
+                          src="./assets/images/vinyl-cover.jpg"
+                          alt="Capa pixel art noturna de janela chuvosa com violão e vitrola"
+                        >
+                        <span class="vinyl-spindle"></span>
+                      </span>
                     </span>
-                  </span>
-                </button>
-                <div class="tonearm" aria-hidden="true">
-                  <span class="tonearm-pivot"></span>
-                  <span class="tonearm-rod"></span>
-                  <span class="tonearm-head"></span>
-                </div>
-              </div>
-
-              <div class="track-info">
-                <div class="track-head">
-                  <div data-side-panel="br">
-                    <p class="track-title">Solidão de Volta</p>
-                    <p class="track-artist">Terno Rei</p>
-                  </div>
-                  <div data-side-panel="intl" hidden>
-                    <p class="track-title">Disorder</p>
-                    <p class="track-artist">Joy Division</p>
-                  </div>
-                  <div class="pixel-eq" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span>
-                  </div>
-                </div>
-                <p class="track-note">Edite esta faixa e o link do Spotify — ou coloque um MP3 em <code>./assets/audio/preview.mp3</code>.</p>
-
-                <div class="music-controls">
-                  <button type="button" id="music-play-btn" class="indie-btn indie-btn-primary" aria-pressed="false">
-                    <span id="music-play-icon" aria-hidden="true">▶</span>
-                    <span id="music-play-label">Girar vinil</span>
                   </button>
-                  <a class="indie-btn indie-btn-secondary" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">
-                    <span>Spotify</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-
-                <div id="audio-progress-wrap" class="audio-progress-wrap" hidden>
-                  <div class="audio-progress-track" aria-hidden="true">
-                    <div id="audio-progress-bar" class="audio-progress-bar"></div>
-                  </div>
-                  <div class="audio-time-row">
-                    <span id="audio-current-time">0:00</span>
-                    <span id="audio-duration">0:00</span>
+                  <div class="tonearm" aria-hidden="true">
+                    <span class="tonearm-pivot"></span>
+                    <span class="tonearm-rod"></span>
+                    <span class="tonearm-head"></span>
                   </div>
                 </div>
 
-                <p id="music-status" class="music-status" aria-live="polite">toque no disco para girar</p>
+                <div class="track-info">
+                  <div class="track-head">
+                    <div>
+                      <p class="track-title">Disorder</p>
+                      <p class="track-artist">Joy Division</p>
+                    </div>
+                    <div class="pixel-eq" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <p class="track-note">Edite esta faixa e o link do Spotify — ou coloque um MP3 em <code>./assets/audio/preview.mp3</code>.</p>
+
+                  <div class="music-controls">
+                    <button type="button" class="indie-btn indie-btn-primary js-music-play" aria-pressed="false">
+                      <span class="js-play-icon" aria-hidden="true">▶</span>
+                      <span class="js-play-label">Girar vinil</span>
+                    </button>
+                    <a class="indie-btn indie-btn-secondary" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">
+                      <span>Spotify</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+
+                  <div class="audio-progress-wrap js-audio-progress-wrap" hidden>
+                    <div class="audio-progress-track" aria-hidden="true">
+                      <div class="audio-progress-bar js-audio-progress-bar"></div>
+                    </div>
+                    <div class="audio-time-row">
+                      <span class="js-audio-current-time">0:00</span>
+                      <span class="js-audio-duration">0:00</span>
+                    </div>
+                  </div>
+
+                  <p class="music-status js-music-status" aria-live="polite">toque no disco para girar</p>
+                </div>
               </div>
             </div>
+
+            <!-- Tracklist das Bandas Internacionais -->
+            <div class="indie-panel tracklist-card">
+              <div class="indie-panel-head">
+                <span>ROTAÇÃO FAVORITA</span>
+                <span>LADO B · INTL</span>
+              </div>
+
+              <div class="tracklist-body">
+                <div class="side-block">
+                  <h3 class="side-heading">Lado B — Internacionais</h3>
+                  <ol class="band-list">
+                    <li>
+                      <span class="track-num">01</span>
+                      <span class="band-name">Joy Division</span>
+                      <span class="band-tag">pós-punk</span>
+                    </li>
+                    <li>
+                      <span class="track-num">02</span>
+                      <span class="band-name">The Smiths</span>
+                      <span class="band-tag">jangle pop</span>
+                    </li>
+                    <li>
+                      <span class="track-num">03</span>
+                      <span class="band-name">Radiohead</span>
+                      <span class="band-tag">alt rock</span>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
           </div>
 
-          <!-- Tracklist das Bandas Favoritas -->
-          <div class="indie-panel tracklist-card">
-            <div class="indie-panel-head">
-              <span>ROTAÇÃO FAVORITA</span>
-              <span data-side-panel="br">LADO A · BR</span>
-              <span data-side-panel="intl" hidden>LADO B · INTL</span>
-            </div>
-
-            <div class="tracklist-body">
-              <div class="side-block" data-side-panel="br">
-                <h3 class="side-heading">Lado A — Indie BR</h3>
-                <ol class="band-list">
-                  <li>
-                    <span class="track-num">01</span>
-                    <span class="band-name">Quem É Você Alice?</span>
-                    <span class="band-tag">indie br</span>
-                  </li>
-                  <li>
-                    <span class="track-num">02</span>
-                    <span class="band-name">Chão de Taco</span>
-                    <span class="band-tag">indie br</span>
-                  </li>
-                  <li>
-                    <span class="track-num">03</span>
-                    <span class="band-name">Terno Rei</span>
-                    <span class="band-tag">indie br</span>
-                  </li>
-                  <li>
-                    <span class="track-num">04</span>
-                    <span class="band-name">Bella e o Olmo da Bruxa</span>
-                    <span class="band-tag">indie br</span>
-                  </li>
-                </ol>
-              </div>
-
-              <div class="side-block" data-side-panel="intl" hidden>
-                <h3 class="side-heading">Lado B — Internacionais</h3>
-                <ol class="band-list">
-                  <li>
-                    <span class="track-num">01</span>
-                    <span class="band-name">Joy Division</span>
-                    <span class="band-tag">pós-punk</span>
-                  </li>
-                  <li>
-                    <span class="track-num">02</span>
-                    <span class="band-name">The Smiths</span>
-                    <span class="band-tag">jangle pop</span>
-                  </li>
-                  <li>
-                    <span class="track-num">03</span>
-                    <span class="band-name">Radiohead</span>
-                    <span class="band-tag">alt rock</span>
-                  </li>
-                </ol>
-              </div>
-            </div>
+          <!-- Card de Banda dos Amigos / Cover de Joy Division (abre no lightbox junto com as artes do Ato 2) -->
+          <div class="indie-panel studio-feature">
+            <button type="button" class="gallery-tile studio-tile" aria-label="Ampliar foto: Banda Neverhad ao vivo (cover de Joy Division)">
+              <span class="studio-photo-wrap">
+                <img src="./assets/images/nevehad.jpeg" alt="Banda Neverhad tocando cover de Joy Division ao vivo no palco" loading="lazy">
+              </span>
+              <span class="studio-caption-wrap">
+                <span class="studio-kicker">AO VIVO · BANDA DOS AMIGOS</span>
+                <span class="gallery-tile-caption studio-caption">Neverhad</span>
+                <span class="studio-desc">A banda dos meus amigos.</span>
+                <span class="gallery-tile-date studio-tag">COVER DE JOY DIVISION</span>
+              </span>
+            </button>
           </div>
 
         </div>
-
-        <!-- Card de Banda dos Amigos / Show ao vivo (abre no lightbox junto com as artes do Ato 2) -->
-        <div class="indie-panel studio-feature">
-          <button type="button" class="gallery-tile studio-tile" aria-label="Ampliar foto: Banda Nevehad ao vivo">
-            <span class="studio-photo-wrap">
-              <img src="./assets/images/nevehad.jpeg" alt="Banda Nevehad tocando ao vivo no palco" loading="lazy">
-            </span>
-            <span class="studio-caption-wrap">
-              <span class="studio-kicker">AO VIVO · BANDA DOS AMIGOS</span>
-              <span class="gallery-tile-caption studio-caption">Nevehad</span>
-              <span class="studio-desc">A banda dos meus amigos no palco — som ao vivo, guitarras altas e energia de show indie. Toque para ampliar.</span>
-              <span class="gallery-tile-date studio-tag">BANDA INDIE</span>
-            </span>
-          </button>
-        </div>
-
       </div>
+
     </section>
 
     <!-- ==================================================================
@@ -629,7 +698,7 @@
             </div>
             <h3 class="vhs-tape-title">Attack on Titan</h3>
             <p class="vhs-tape-meta">2013 · Ação / Dark Fantasy</p>
-            <p class="vhs-tape-note">Muralhas, suspense insano e uma das trilhas mais épicas dos animes.</p>
+            <p class="vhs-tape-note">Uma obra de arte do início ao fim, se você nunca viu, veja.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="amber">
@@ -644,7 +713,7 @@
             </div>
             <h3 class="vhs-tape-title">Code Geass</h3>
             <p class="vhs-tape-meta">2006 · Mecha / Estratégia</p>
-            <p class="vhs-tape-note">Xadrez político, reviravoltas absurdas e um dos melhores finais já feitos.</p>
+            <p class="vhs-tape-note">Xadrez político e reviravoltas absurdas.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="green">
@@ -653,13 +722,13 @@
               <span class="vhs-hifi">HI-FI STEREO</span>
             </div>
             <div class="vhs-media">
-              <video class="vhs-clip" autoplay loop muted playsinline preload="metadata" aria-label="Cena animada de Steins;Gate">
-                <source src="./assets/images/anime-steins-gate.mp4" type="video/mp4">
-              </video>
+              <span class="shot-frame">
+                <img src="./assets/images/steinsgate.gif" alt="GIF steins;Gate" loading="lazy">
+              </span>
             </div>
             <h3 class="vhs-tape-title">Steins;Gate</h3>
             <p class="vhs-tape-meta">2011 · Sci-Fi / Suspense</p>
-            <p class="vhs-tape-note">Viagem no tempo, terminais antigos e uma virada absurda.</p>
+            <p class="vhs-tape-note">O melhor anime de viagem no tempo que eu assisti.</p>
           </article>
 
           <article class="vhs-tape" data-stripe="pink">
@@ -674,7 +743,7 @@
             </div>
             <h3 class="vhs-tape-title">Death Note</h3>
             <p class="vhs-tape-meta">2006 · Suspense / Psicológico</p>
-            <p class="vhs-tape-note">Duelo mental eletrizante do primeiro ao último episódio.</p>
+            <p class="vhs-tape-note">Meu primeiro anime assistido de fato, muito bom!!!</p>
           </article>
         </div>
 
@@ -767,10 +836,7 @@
         <!-- Rodapé -->
         <footer class="site-footer vhs-footer">
           <p class="footer-note">kennedy k</p>
-          <div class="footer-actions">
-            <button type="button" id="copy-link-btn" class="vhs-btn">copiar link da página</button>
-            <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
-          </div>
+          <p class="footer-note">FIM.</p>
         </footer>
 
       </div>
