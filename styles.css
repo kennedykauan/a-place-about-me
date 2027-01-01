@@ -1021,6 +1021,10 @@ a {
   color: var(--indie-wave);
 }
 
+.pulsar-divider {
+  width: min(100%, 176px);
+}
+
 .art-divider svg {
   width: 100%;
   height: auto;
