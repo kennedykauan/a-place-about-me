@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0a0c10">
   <title>Kennedy K</title>
-  <meta name="description" content="Estudante de Engenharia de Software em Brasília. Código, pixel art, música indie e animes, séries e filmes.">
+  <meta name="description" content="Estudante de Engenharia de Software em Brasília. Código, pixel art, música indie, astronomia e animes, séries e filmes.">
 
   <!-- Open Graph / Compartilhamento (ao hospedar, troque og:image por URL absoluta https://...) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kennedy K — Dev, Games, Música &amp; Tela">
-  <meta property="og:description" content="Estudante de Engenharia de Software em Brasília. Código, pixel art, música indie e animes, séries e filmes.">
+  <meta property="og:title" content="Kennedy K — Dev, Games, Música, Astronomia &amp; Tela">
+  <meta property="og:description" content="Estudante de Engenharia de Software em Brasília. Código, pixel art, música indie, astronomia e animes, séries e filmes.">
   <meta property="og:image" content="./assets/images/avatar-pixel.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kennedy K — Dev, Games, Música &amp; Tela">
-  <meta name="twitter:description" content="Estudante de Engenharia de Software em Brasília. Código, pixel art, música indie e animes, séries e filmes.">
+  <meta name="twitter:title" content="Kennedy K — Dev, Games, Música, Astronomia &amp; Tela">
+  <meta name="twitter:description" content="Estudante de Engenharia de Software em Brasília. Código, pixel art, música indie, astronomia e animes, séries e filmes.">
 
   <!-- Favicon minimalista / pixel -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0c10'/%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='none' stroke='%235ce08a' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23f4f6fa'%3EKK%3C/text%3E%3C/svg%3E">
@@ -28,7 +28,7 @@
 </head>
 <body>
 
-  <!-- Navegação sticky entre os 4 atos -->
+  <!-- Navegação sticky entre os 5 atos -->
   <nav class="chapter-nav" aria-label="Navegação por seções">
     <div class="chapter-nav-inner">
       <a href="#ato-dev" class="nav-brand">kennedyk</a>
@@ -36,7 +36,8 @@
         <li><a href="#ato-dev" data-nav="ato-dev" class="nav-link is-active"><span>01</span> dev</a></li>
         <li><a href="#ato-games" data-nav="ato-games" class="nav-link"><span>02</span> games</a></li>
         <li><a href="#ato-musica" data-nav="ato-musica" class="nav-link"><span>03</span> música</a></li>
-        <li><a href="#ato-tela" data-nav="ato-tela" class="nav-link"><span>04</span> tela</a></li>
+        <li><a href="#ato-astro" data-nav="ato-astro" class="nav-link"><span>04</span> astro</a></li>
+        <li><a href="#ato-tela" data-nav="ato-tela" class="nav-link"><span>05</span> tela</a></li>
       </ul>
     </div>
   </nav>
@@ -804,7 +805,309 @@
     </section>
 
     <!-- ==================================================================
-         ATO 4 — O QUE EU ASSISTO (VHS / TV retrô de anime)
+         ATO 4 — ASTRONOMIA (Cena Pixel Art Interativa)
+         Clique em qualquer um dos 5 astros no céu ou nas pílulas abaixo
+         para abrir a ficha correspondente. Edite títulos, notas e fatos
+         diretamente nos <article data-astro-panel="..."> abaixo.
+         ================================================================== -->
+    <section id="ato-astro" class="act act-astro" aria-labelledby="astro-heading">
+      <div class="act-container astro-shell">
+
+        <div class="astro-header">
+          <div>
+            <p class="astro-kicker">OBSERVATÓRIO PIXELADO</p>
+            <h2 id="astro-heading" class="astro-title">Astronomia</h2>
+            <p class="astro-lead">
+              Desde criança sempre fui fascinado pelo espaço, planetas, nebulosas, buracos negros e a imensidão do céu noturno.
+            </p>
+          </div>
+        </div>
+
+        <!-- HUD Pixelada do Observatório -->
+        <div class="astro-hud astro-panel">
+          <div class="astro-readout" aria-live="polite">
+            <span class="astro-led" aria-hidden="true"></span>
+            <span class="astro-readout-prefix">//</span>
+            <span id="astro-target-label" class="astro-readout-val">SATURNO</span>
+          </div>
+
+          <button type="button" id="meteor-btn" class="meteor-btn" aria-label="Disparar estrela cadente no céu (0 disparadas)">
+            <span class="meteor-icon" aria-hidden="true">
+              <svg viewBox="0 0 12 12" shape-rendering="crispEdges">
+                <rect x="7" y="2" width="2" height="2" fill="#fff4d2"/>
+                <rect x="6" y="4" width="1" height="1" fill="#ffd98e"/>
+                <rect x="5" y="5" width="1" height="1" fill="#f6b274"/>
+                <rect x="4" y="6" width="1" height="1" fill="#ea765b"/>
+                <rect x="2" y="8" width="2" height="1" fill="#a83b64"/>
+                <rect x="9" y="1" width="1" height="1" fill="#ffd98e"/>
+              </svg>
+            </span>
+            <span class="meteor-label">METEORO</span>
+            <span id="meteor-count" class="meteor-count">0</span>
+            <span id="meteor-pop" class="meteor-pop" aria-hidden="true">+1</span>
+          </button>
+        </div>
+
+        <!-- Palco da Cena em Pixel Art (384×216 escalado nitidamente) -->
+        <div class="astro-stage-panel astro-panel">
+          <div class="astro-stage">
+            <canvas
+              id="astro-canvas"
+              class="astro-canvas"
+              width="384"
+              height="216"
+              aria-label="Cena em pixel art de um garoto sobre colinas observando cinco astros sob um céu crepuscular estrelado"
+            ></canvas>
+
+            <!-- 5 Hotspots clicáveis posicionados sobre os astros no céu -->
+            <button
+              type="button"
+              class="astro-hotspot"
+              data-astro-target="saturno"
+              aria-pressed="true"
+              aria-label="Selecionar astro: Saturno"
+              style="left: 15.1%; top: 31.5%; width: 19%; height: 24%;"
+            >
+              <span class="astro-hotspot-label">Saturno</span>
+            </button>
+
+            <button
+              type="button"
+              class="astro-hotspot"
+              data-astro-target="lua"
+              aria-pressed="false"
+              aria-label="Selecionar astro: Lua"
+              style="left: 36.5%; top: 26.9%; width: 14%; height: 23%;"
+            >
+              <span class="astro-hotspot-label">Lua</span>
+            </button>
+
+            <button
+              type="button"
+              class="astro-hotspot"
+              data-astro-target="exoplaneta"
+              aria-pressed="false"
+              aria-label="Selecionar astro: Exoplanetas"
+              style="left: 51.0%; top: 13.9%; width: 14%; height: 22%;"
+            >
+              <span class="astro-hotspot-label">Exoplanetas</span>
+            </button>
+
+            <button
+              type="button"
+              class="astro-hotspot"
+              data-astro-target="buraco-negro"
+              aria-pressed="false"
+              aria-label="Selecionar astro: Buraco Negro"
+              style="left: 64.6%; top: 31.5%; width: 16%; height: 24%;"
+            >
+              <span class="astro-hotspot-label">Buraco Negro</span>
+            </button>
+
+            <button
+              type="button"
+              class="astro-hotspot"
+              data-astro-target="nebulosa"
+              aria-pressed="false"
+              aria-label="Selecionar astro: Nebulosa"
+              style="left: 85.4%; top: 27.8%; width: 17%; height: 26%;"
+            >
+              <span class="astro-hotspot-label">Nebulosa</span>
+            </button>
+
+            <span class="astro-stage-hint" aria-hidden="true">CLIQUE EM UM ASTRO</span>
+          </div>
+
+          <!-- Seletor rápido abaixo da cena (acessível no mobile e desktop) -->
+          <div class="astro-selector" role="group" aria-label="Escolher astro para inspecionar">
+            <button type="button" class="astro-pill" data-astro-select="saturno" aria-pressed="true"><span>01</span> Saturno</button>
+            <button type="button" class="astro-pill" data-astro-select="lua" aria-pressed="false"><span>02</span> Lua</button>
+            <button type="button" class="astro-pill" data-astro-select="exoplaneta" aria-pressed="false"><span>03</span> Exoplanetas</button>
+            <button type="button" class="astro-pill" data-astro-select="buraco-negro" aria-pressed="false"><span>04</span> Buraco Negro</button>
+            <button type="button" class="astro-pill" data-astro-select="nebulosa" aria-pressed="false"><span>05</span> Nebulosa</button>
+          </div>
+        </div>
+
+        <!-- Fichas pixeladas dos 5 astros (edite os textos direto aqui!) -->
+        <div class="astro-dossier">
+
+          <article class="astro-card astro-panel" data-astro-panel="saturno">
+            <div class="astro-card-bar">
+              <div class="astro-card-meta-bar">
+                <span class="astro-card-code">OBJ-01 // PLANETA ANELADO</span>
+                <span class="astro-card-badge">SISTEMA SOLAR</span>
+              </div>
+              <div class="astro-card-nav">
+                <button type="button" class="astro-step-btn" data-astro-step="-1" aria-label="Astro anterior">‹</button>
+                <button type="button" class="astro-step-btn" data-astro-step="1" aria-label="Próximo astro">›</button>
+              </div>
+            </div>
+            <div class="astro-card-body">
+              <h3 class="astro-card-title">Saturno</h3>
+              <p class="astro-card-sub">Gigante gasoso · Sistema Solar</p>
+              <p class="astro-card-note">
+                O primeiro planeta que faz qualquer pessoa parar para olhar num telescópio. Os anéis parecem sólidos de longe, mas são bilhões de fragmentos de gelo e rocha dançando em órbita ao redor de um gigante leve o bastante para boiar na água.
+              </p>
+              <dl class="astro-specs">
+                <div>
+                  <dt>Distância</dt>
+                  <dd>~1,4 bi km</dd>
+                </div>
+                <div>
+                  <dt>Destaque</dt>
+                  <dd>Hexágono polar</dd>
+                </div>
+                <div>
+                  <dt>Fato</dt>
+                  <dd>Menos denso que a água</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="astro-card astro-panel" data-astro-panel="lua" hidden>
+            <div class="astro-card-bar">
+              <div class="astro-card-meta-bar">
+                <span class="astro-card-code">OBJ-02 // SATÉLITE NATURAL</span>
+                <span class="astro-card-badge">ÓRBITA TERRESTRE</span>
+              </div>
+              <div class="astro-card-nav">
+                <button type="button" class="astro-step-btn" data-astro-step="-1" aria-label="Astro anterior">‹</button>
+                <button type="button" class="astro-step-btn" data-astro-step="1" aria-label="Próximo astro">›</button>
+              </div>
+            </div>
+            <div class="astro-card-body">
+              <h3 class="astro-card-title">A Lua</h3>
+              <p class="astro-card-sub">Satélite natural · 384.400 km</p>
+              <p class="astro-card-note">
+                É o astro mais próximo e o que mais rende noites olhando para cima a olho nu — especialmente no céu aberto de Brasília. Mesmo com um binóculo simples já dá para notar os mares basálticos antigos e o relevo das crateras na linha entre dia e noite.
+              </p>
+              <dl class="astro-specs">
+                <div>
+                  <dt>Distância</dt>
+                  <dd>384.400 km</dd>
+                </div>
+                <div>
+                  <dt>Destaque</dt>
+                  <dd>Mares e crateras</dd>
+                </div>
+                <div>
+                  <dt>Fato</dt>
+                  <dd>Se afasta 3,8 cm/ano</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="astro-card astro-panel" data-astro-panel="exoplaneta" hidden>
+            <div class="astro-card-bar">
+              <div class="astro-card-meta-bar">
+                <span class="astro-card-code">OBJ-03 // ESPAÇO PROFUNDO</span>
+                <span class="astro-card-badge">FORA DO SISTEMA</span>
+              </div>
+              <div class="astro-card-nav">
+                <button type="button" class="astro-step-btn" data-astro-step="-1" aria-label="Astro anterior">‹</button>
+                <button type="button" class="astro-step-btn" data-astro-step="1" aria-label="Próximo astro">›</button>
+              </div>
+            </div>
+            <div class="astro-card-body">
+              <h3 class="astro-card-title">Exoplanetas</h3>
+              <p class="astro-card-sub">Mundos fora do Sistema Solar</p>
+              <p class="astro-card-note">
+                Já catalogamos mais de cinco mil mundos orbitando outras estrelas — planetas cobertos por oceanos globais, gigantes escaldantes, mundos de gelo e lugares com dois ou mais sóis no céu. Pensar em quantos ainda nem enxergamos é o que mais me prende na astronomia.
+              </p>
+              <dl class="astro-specs">
+                <div>
+                  <dt>Mais próximo</dt>
+                  <dd>4,2 anos-luz</dd>
+                </div>
+                <div>
+                  <dt>Destaque</dt>
+                  <dd>Zonas habitáveis</dd>
+                </div>
+                <div>
+                  <dt>Fato</dt>
+                  <dd>5.700+ confirmados</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="astro-card astro-panel" data-astro-panel="buraco-negro" hidden>
+            <div class="astro-card-bar">
+              <div class="astro-card-meta-bar">
+                <span class="astro-card-code">OBJ-04 // SINGULARIDADE</span>
+                <span class="astro-card-badge">RELATIVIDADE</span>
+              </div>
+              <div class="astro-card-nav">
+                <button type="button" class="astro-step-btn" data-astro-step="-1" aria-label="Astro anterior">‹</button>
+                <button type="button" class="astro-step-btn" data-astro-step="1" aria-label="Próximo astro">›</button>
+              </div>
+            </div>
+            <div class="astro-card-body">
+              <h3 class="astro-card-title">Buracos Negros</h3>
+              <p class="astro-card-sub">Singularidade · Relatividade Geral</p>
+              <p class="astro-card-note">
+                Meu tema favorito do universo. Regiões onde a gravidade curva tanto o espaço-tempo que nem a luz escapa depois do horizonte de eventos. Entre dilatação temporal, discos de acreção e a física de Interestelar, é o mais perto que chegamos da ficção científica na vida real.
+              </p>
+              <dl class="astro-specs">
+                <div>
+                  <dt>Sagitário A*</dt>
+                  <dd>26.000 anos-luz</dd>
+                </div>
+                <div>
+                  <dt>Destaque</dt>
+                  <dd>Dilatação temporal</dd>
+                </div>
+                <div>
+                  <dt>Fato</dt>
+                  <dd>Distorcem até a luz</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="astro-card astro-panel" data-astro-panel="nebulosa" hidden>
+            <div class="astro-card-bar">
+              <div class="astro-card-meta-bar">
+                <span class="astro-card-code">OBJ-05 // NUVEM CÓSMICA</span>
+                <span class="astro-card-badge">BERÇÁRIO ESTELAR</span>
+              </div>
+              <div class="astro-card-nav">
+                <button type="button" class="astro-step-btn" data-astro-step="-1" aria-label="Astro anterior">‹</button>
+                <button type="button" class="astro-step-btn" data-astro-step="1" aria-label="Próximo astro">›</button>
+              </div>
+            </div>
+            <div class="astro-card-body">
+              <h3 class="astro-card-title">Nebulosas</h3>
+              <p class="astro-card-sub">Berçários e ecos estelares</p>
+              <p class="astro-card-note">
+                Nuvens imensas de gás e poeira iluminadas por estrelas jovens ou pelos restos brilhantes de anãs brancas, como a Nebulosa da Hélice. É dali que nascem novos sistemas solares — e lembrar que os elementos do nosso corpo vieram disso nunca deixa de ser absurdo.
+              </p>
+              <dl class="astro-specs">
+                <div>
+                  <dt>Hélice</dt>
+                  <dd>~650 anos-luz</dd>
+                </div>
+                <div>
+                  <dt>Destaque</dt>
+                  <dd>Cores de gás ionizado</dd>
+                </div>
+                <div>
+                  <dt>Fato</dt>
+                  <dd>Origem de estrelas</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ATO 5 — O QUE EU ASSISTO (VHS / TV retrô de anime)
          Edite seus animes, séries e filmes favoritos direto nos cards abaixo.
          Cores da faixa VHS (data-stripe): cyan, pink, amber, green.
          ================================================================== -->

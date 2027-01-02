@@ -2024,7 +2024,7 @@ a {
 }
 
 /* ============================================================================
-   ATO 4 — O QUE EU ASSISTO (VHS / TV retrô de anime)
+   ATO 5 — O QUE EU ASSISTO (VHS / TV retrô de anime)
    ============================================================================ */
 .act-vhs {
   position: relative;
@@ -2379,28 +2379,35 @@ a {
   }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 480px) {
   .chapter-nav-inner {
     padding-inline: 10px;
     gap: 6px;
   }
 
   .nav-brand {
+    flex-shrink: 0;
     font-size: 0.74rem;
   }
 
   .nav-links {
     gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
   }
 
   .nav-link {
-    padding: 4px 6px;
-    font-size: 0.66rem;
+    padding: 4px 7px;
+    font-size: 0.67rem;
     gap: 3px;
   }
 
   .nav-link span {
-    font-size: 0.58rem;
+    display: none;
   }
 }
 
@@ -2419,16 +2426,489 @@ a {
   }
 }
 
+/* ============================================================================
+   ATO 4 — ASTRONOMIA (Pixel Art Interativa)
+   ============================================================================ */
+.act-astro {
+  --astro-bg-top: #090712;
+  --astro-bg-mid: #160e26;
+  --astro-bg-low: #241333;
+  --astro-panel: #120c20;
+  --astro-panel-bar: #0b0716;
+  --astro-border: #3d244d;
+  --astro-border-hi: #7c3b5f;
+  --astro-coral: #ea765b;
+  --astro-peach: #f6b274;
+  --astro-gold: #ffd98e;
+  --astro-ink: #f8eef4;
+  --astro-soft: #cbb5cc;
+  --astro-dim: #93789c;
+
+  position: relative;
+  padding: clamp(36px, 6vw, 64px) 0 clamp(38px, 6vw, 64px);
+  font-family: var(--font-mono);
+  color: var(--astro-ink);
+  background-color: var(--astro-bg-top);
+  background-image:
+    radial-gradient(2px 2px at 14% 12%, rgba(255, 217, 142, 0.5) 50%, transparent 51%),
+    radial-gradient(2px 2px at 78% 18%, rgba(246, 178, 116, 0.45) 50%, transparent 51%),
+    radial-gradient(2px 2px at 36% 28%, rgba(234, 118, 91, 0.35) 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 58%, rgba(255, 217, 142, 0.32) 50%, transparent 51%),
+    radial-gradient(2px 2px at 8% 72%, rgba(246, 178, 116, 0.28) 50%, transparent 51%),
+    radial-gradient(ellipse 75% 42% at 50% 100%, rgba(234, 118, 91, 0.16), transparent 72%),
+    linear-gradient(180deg, #090712 0%, #160e26 48%, #241333 100%);
+  border-top: 2px solid rgba(234, 118, 91, 0.32);
+}
+
+.astro-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.astro-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.astro-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--astro-peach);
+}
+
+.astro-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  color: var(--astro-ink);
+  text-shadow: 0 2px 0 #2b1332, 0 0 22px rgba(234, 118, 91, 0.25);
+}
+
+.astro-lead {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--astro-soft);
+  max-width: 60ch;
+}
+
+.astro-panel {
+  background: var(--astro-panel);
+  border: 2px solid var(--astro-border);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 217, 142, 0.06),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.4),
+    4px 4px 0 #05030b;
+  min-width: 0;
+}
+
+/* HUD Pixelada */
+.astro-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--astro-panel-bar);
+}
+
+.astro-readout {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.astro-led {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--astro-peach);
+  box-shadow: 0 0 8px rgba(246, 178, 116, 0.75);
+  animation: blink-cursor 1.4s steps(1, end) infinite;
+}
+
+.astro-readout-prefix {
+  color: var(--astro-dim);
+}
+
+.astro-readout-val {
+  color: var(--astro-gold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meteor-btn {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: #22112a;
+  border: 2px solid var(--astro-coral);
+  box-shadow: 2px 2px 0 #05030b;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.meteor-btn:hover {
+  background: #301736;
+  border-color: var(--astro-peach);
+}
+
+.meteor-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.meteor-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.meteor-label {
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  color: var(--astro-peach);
+  letter-spacing: 0.04em;
+}
+
+.meteor-count {
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  color: #fff6e8;
+  min-width: 12px;
+  text-align: center;
+}
+
+.meteor-pop {
+  position: absolute;
+  top: -16px;
+  right: 6px;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  color: var(--astro-gold);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.meteor-btn.is-popping .meteor-pop {
+  animation: pop-up 0.55s steps(6) forwards;
+}
+
+/* Palco da Cena Pixel Art */
+.astro-stage-panel {
+  overflow: hidden;
+}
+
+.astro-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #080612;
+  overflow: hidden;
+}
+
+.astro-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.astro-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.astro-hotspot:focus-visible {
+  outline: 2px dashed var(--astro-gold);
+  outline-offset: 2px;
+}
+
+.astro-hotspot-label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  background: rgba(11, 7, 22, 0.9);
+  border: 1px solid var(--astro-coral);
+  box-shadow: 2px 2px 0 #05030b;
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+  color: var(--astro-gold);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.astro-hotspot:hover .astro-hotspot-label,
+.astro-hotspot:focus-visible .astro-hotspot-label,
+.astro-hotspot[aria-pressed="true"] .astro-hotspot-label {
+  opacity: 1;
+}
+
+.astro-stage-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  z-index: 1;
+  padding: 2px 7px;
+  background: rgba(9, 7, 18, 0.78);
+  border: 1px solid rgba(246, 178, 116, 0.35);
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
+  letter-spacing: 0.05em;
+  color: var(--astro-peach);
+  pointer-events: none;
+}
+
+/* Barra de seleção rápida */
+.astro-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--astro-panel-bar);
+  border-top: 2px solid var(--astro-border);
+}
+
+.astro-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: #170f28;
+  border: 1px solid var(--astro-border);
+  box-shadow: 2px 2px 0 #05030b;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  color: var(--astro-soft);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.astro-pill span {
+  color: var(--astro-dim);
+  font-size: 0.48rem;
+}
+
+.astro-pill:hover {
+  border-color: var(--astro-border-hi);
+  color: var(--astro-ink);
+}
+
+.astro-pill[aria-pressed="true"] {
+  background: rgba(234, 118, 91, 0.2);
+  border-color: var(--astro-peach);
+  color: #fff4e8;
+}
+
+.astro-pill[aria-pressed="true"] span {
+  color: var(--astro-gold);
+}
+
+/* Fichas pixeladas */
+.astro-card[hidden] {
+  display: none;
+}
+
+.astro-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--astro-panel-bar);
+  border-bottom: 2px solid var(--astro-border);
+}
+
+.astro-card-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.astro-card-code {
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  letter-spacing: 0.04em;
+  color: var(--astro-peach);
+}
+
+.astro-card-badge {
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  color: var(--astro-gold);
+  padding: 2px 6px;
+  background: #23132c;
+  border: 1px solid var(--astro-border-hi);
+  white-space: nowrap;
+}
+
+.astro-card-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.astro-step-btn {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #1a102b;
+  border: 1px solid var(--astro-border-hi);
+  color: var(--astro-ink);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.astro-step-btn:hover {
+  background: rgba(234, 118, 91, 0.22);
+  border-color: var(--astro-peach);
+  color: var(--astro-gold);
+}
+
+.astro-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.astro-card-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(0.95rem, 3.6vw, 1.18rem);
+  color: #fff6e8;
+  letter-spacing: 0.02em;
+}
+
+.astro-card-sub {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--astro-peach);
+}
+
+.astro-card-note {
+  margin: 4px 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--astro-soft);
+  max-width: 68ch;
+}
+
+.astro-specs {
+  margin: 4px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.astro-specs div {
+  padding: 9px 11px;
+  background: #0d0818;
+  border: 1px solid var(--astro-border);
+}
+
+.astro-specs dt {
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--astro-dim);
+  margin-bottom: 3px;
+}
+
+.astro-specs dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--astro-gold);
+}
+
+.astro-footer {
+  border-top: 1px dashed rgba(246, 178, 116, 0.28);
+  color: var(--astro-soft);
+}
+
+.astro-footer .footer-note {
+  color: var(--astro-gold);
+  margin-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .astro-specs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .astro-hotspot-label {
+    display: none;
+  }
+
+  .astro-stage-hint {
+    font-size: 0.44rem;
+    padding: 2px 5px;
+    right: 6px;
+    bottom: 6px;
+  }
+
+  .meteor-label {
+    display: none;
+  }
+}
+
 /* Preferência de movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
   .hud-cursor,
   .vhs-rec-dot,
+  .astro-led,
   .berry-sprite,
   .belt-track,
   .vinyl-disc,
-  .pixel-eq span {
+  .pixel-eq span,
+  .meteor-pop {
     animation: none !important;
   }
 
